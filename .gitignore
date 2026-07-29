@@ -7,11 +7,10 @@ pytkinter_iherbspec_parser/
 # Saída do script de empacotamento — build output, não é fonte.
 release/
 
-# Saída do build do MkDocs — build output, não é fonte.
-# site/         = variante online (mkdocs.yml normal, URLs limpas, busca ligada)
-# site-release/ = variante offline (mkdocs.release.yml, o que vai pro zip)
+# Saída do build do MkDocs — build output, não é fonte. Variante offline
+# (site-release/, mkdocs.release.yml) foi removida em 2026-07-29 (guia offline
+# saiu do pacote, ver CLAUDE.md §8.19) -- só resta a variante online.
 site/
-site-release/
 
 # SO / editor
 desktop.ini

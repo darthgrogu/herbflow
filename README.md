@@ -18,8 +18,8 @@ um produto final.
 ## 📖 Guia de uso completo
 
 O passo a passo detalhado (requisitos, desbloqueio do `.xlsm`, a coleta, o
-parser, o artefato de saída) está no **[guia de uso online](https://darthgrogu.github.io/herbflow-nir-collection-kit/)**.
-O mesmo guia também vai dentro do pacote de teste, pra consulta offline.
+parser, o artefato de saída) está no **[guia de uso online](https://darthgrogu.github.io/herbflow-nir-collection-kit/)**
+— é a versão sempre mais atual; o pacote de teste não inclui uma cópia offline.
 
 ## ⬇️ Baixe o pacote de teste
 
@@ -28,9 +28,9 @@ O mesmo guia também vai dentro do pacote de teste, pra consulta offline.
 **[⬇️ Baixar herbflow-nir-collection-kit-v0.1.0.zip](../../releases/download/v0.1.0/herbflow-nir-collection-kit-v0.1.0.zip)**
 (ou veja todas as versões na aba [Releases](../../releases))
 
-O pacote já traz a planilha (`.xlsm`), o gerador de artefato (`.exe`), dois
-datasets de exemplo prontos para testar sem precisar de equipamento, e o
-guia de uso completo (abra o atalho `Guia de Uso.html` na raiz do pacote).
+O pacote já traz a planilha (`.xlsm`), o gerador de artefato (`.exe`) e dois
+datasets de exemplo prontos para testar sem precisar de equipamento. O guia
+de uso é só online (link acima) — o pacote traz apenas um atalho pra ele.
 
 ## Algo deu errado no seu teste?
 
