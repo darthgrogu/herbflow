@@ -22,19 +22,20 @@ $RepoRoot   = (Resolve-Path "$PSScriptRoot/../..").Path
 $HerbflowWorkbooks = Join-Path $RepoRoot "herbflow-excel/workbooks"
 $ParserDist        = Join-Path $RepoRoot "pytkinter_iherbspec_parser/dist"
 # decisão de 2026-07-18: os dois datasets de exemplo (um por equipamento
-# suportado) entram no zip -- sample_data/ tem uma subpasta por equipamento
-# desde 2026-07-17. Nome da pasta de destino de cada um dentro do zip é
-# distinto do nome da pasta de origem (decisão do mantenedor): o InnoSpectra
-# leva o modelo real no nome (NIR-S-G1, confirmado no dataset);  o FieldSpec
-# mantém "fieldspec" só por enquanto -- o mantenedor ainda vai confirmar o
-# nome do modelo real desse equipamento.
+# suportado) entravam no zip -- sample_data/ tem uma subpasta por equipamento
+# desde 2026-07-17.
+# REVERTIDO em 2026-07-29 (decisão do mantenedor, ver CLAUDE.md §8.20): só o
+# InnoSpectra vai no zip POR ENQUANTO -- o FieldSpec fica de fora por ora
+# (dataset ainda tem campos placeholder não confirmados, ver
+# pytkinter_iherbspec_parser/CLAUDE.md §34.4). Reintroduzir é só descomentar
+# a entrada abaixo quando o mantenedor decidir.
 $SampleDataSets = @(
     @{ Source = Join-Path $RepoRoot "pytkinter_iherbspec_parser/sample_data/innospectra micronir"
        DestName = "innospectra-nir-s-g1"
-       MetadataFile = "metadata.xlsm" },
-    @{ Source = Join-Path $RepoRoot "pytkinter_iherbspec_parser/sample_data/fieldspec"
-       DestName = "fieldspec"
-       MetadataFile = "metadata.xlsx" }
+       MetadataFile = "metadata.xlsm" }
+    # @{ Source = Join-Path $RepoRoot "pytkinter_iherbspec_parser/sample_data/fieldspec"
+    #    DestName = "fieldspec"
+    #    MetadataFile = "metadata.xlsx" }
 )
 # decisão de 2026-07-29 (ver CLAUDE.md §8.19): o guia OFFLINE foi removido do
 # pacote -- o guia fica em constante mudança e ficava desatualizado rápido
