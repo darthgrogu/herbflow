@@ -118,10 +118,10 @@ $shortcutHtmlLines = @(
     '<head>'
     '<meta charset="utf-8" />'
     "<meta http-equiv=`"refresh`" content=`"0; url=$OnlineGuideUrl`" />"
-    '<title>Guia de Uso - herbflow NIR Collection Kit</title>'
+    '<title>Guia Completo (Online) - herbflow NIR Collection Kit</title>'
     '</head>'
     '<body>'
-    "<p>Abrindo o guia de uso online... Se nada acontecer (ou se voce estiver offline agora), acesse: <a href=`"$OnlineGuideUrl`">$OnlineGuideUrl</a></p>"
+    "<p>Abrindo o guia completo online... Se nada acontecer (ou se voce estiver offline agora), acesse: <a href=`"$OnlineGuideUrl`">$OnlineGuideUrl</a></p>"
     '</body>'
     '</html>'
 )
@@ -129,7 +129,11 @@ $shortcutHtmlLines = @(
 # Windows PowerShell 5.1, "-Encoding utf8" sempre grava um BOM -- inofensivo
 # pra maioria dos navegadores, mas evitavel; UTF8Encoding($false) garante
 # nenhum BOM no .html gerado.
-$shortcutPath = Join-Path $PackageDir "Guia de Uso (online).html"
+# Nome "Guia Completo" (2026-08-04, renomeado de "Guia de Uso"): distingue do
+# guia rapido/PDF de primeiro uso cogitado para entrar no pacote futuramente
+# (ainda nao implementado) -- o guia online é a documentação detalhada, não o
+# onboarding rápido.
+$shortcutPath = Join-Path $PackageDir "Guia Completo (Online).html"
 [System.IO.File]::WriteAllText($shortcutPath, ($shortcutHtmlLines -join "`n"), (New-Object System.Text.UTF8Encoding $false))
 
 foreach ($ds in $SampleDataSets) {
