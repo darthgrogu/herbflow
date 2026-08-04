@@ -29,10 +29,17 @@ $ParserDist        = Join-Path $RepoRoot "pytkinter_iherbspec_parser/dist"
 # (dataset ainda tem campos placeholder não confirmados, ver
 # pytkinter_iherbspec_parser/CLAUDE.md §34.4). Reintroduzir é só descomentar
 # a entrada abaixo quando o mantenedor decidir.
+# REVERTIDO TAMBÉM o InnoSpectra em 2026-08-04 (mantenedor "quase decidindo"
+# tirar o dataset de exemplo do pacote por completo -- ele pode ser baixado
+# de outro lugar no guia). Vale só para ESTE build de teste; reativar é só
+# descomentar a entrada abaixo. Além disso, o dataset real
+# (sample_data/innospectra micronir/metadata.xlsm) está OBSOLETO desde a
+# adição do campo obrigatório specimenIdClass (parser CLAUDE.md §53.2) --
+# reativar exige um dataset regenerado, não só descomentar.
 $SampleDataSets = @(
-    @{ Source = Join-Path $RepoRoot "pytkinter_iherbspec_parser/sample_data/innospectra micronir"
-       DestName = "innospectra-nir-s-g1"
-       MetadataFile = "metadata.xlsm" }
+    # @{ Source = Join-Path $RepoRoot "pytkinter_iherbspec_parser/sample_data/innospectra micronir"
+    #    DestName = "innospectra-nir-s-g1"
+    #    MetadataFile = "metadata.xlsm" }
     # @{ Source = Join-Path $RepoRoot "pytkinter_iherbspec_parser/sample_data/fieldspec"
     #    DestName = "fieldspec"
     #    MetadataFile = "metadata.xlsx" }
@@ -71,9 +78,11 @@ if (-not (Test-Path $xlsmCandidate)) {
 }
 
 # --- 2. Localizar o .exe buildado -------------------------------------------
-$exeCandidate = Join-Path $ParserDist "iherbspec_parser.exe"
+# Nome canônico é HerbFlow_iHerbSpec_Parser.exe desde 2026-08-03 (renomeado do
+# antigo iherbspec_parser.exe -- ver pytkinter_iherbspec_parser/CLAUDE.md §55.3).
+$exeCandidate = Join-Path $ParserDist "HerbFlow_iHerbSpec_Parser.exe"
 if (-not (Test-Path $exeCandidate)) {
-    Write-Error "iherbspec_parser.exe não encontrado em $ParserDist. Rode o build do PyInstaller no repo pytkinter_iherbspec_parser primeiro."
+    Write-Error "HerbFlow_iHerbSpec_Parser.exe não encontrado em $ParserDist. Rode o build do PyInstaller no repo pytkinter_iherbspec_parser primeiro (scripts/build_exe.ps1)."
     exit 1
 }
 
@@ -94,7 +103,7 @@ if (Test-Path $PackageDir) {
 New-Item -ItemType Directory -Force -Path $PackageDir | Out-Null
 
 Copy-Item $xlsmCandidate (Join-Path $PackageDir "herbflow_iHerbSpec.xlsm")
-Copy-Item $exeCandidate (Join-Path $PackageDir "iherbspec_parser.exe")
+Copy-Item $exeCandidate (Join-Path $PackageDir "HerbFlow_iHerbSpec_Parser.exe")
 
 # Atalho na raiz do pacote apontando pro guia ONLINE (decisão de 2026-07-29,
 # ver CLAUDE.md §8.19) -- não builda/embute mais nenhum site MkDocs no zip.
