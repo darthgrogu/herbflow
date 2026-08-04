@@ -12,7 +12,7 @@ compartilhar. Este pacote é a **primeira forma** desse fluxo — uma planilha e
 um gerador de artefato que você testa em campo.
 
 [⬇ Baixar o pacote de teste](baixe-o-pacote.md){ .md-button .md-button--primary }
-[Comece por aqui :octicons-arrow-right-24:](test-drive.md){ .md-button }
+[Entender o fluxo :octicons-arrow-right-24:](entendendo-o-fluxo.md){ .md-button }
 
 <figure markdown="span" class="hero-diagram">
   ![O mesmo fluxo herbflow em três formatos — planilha e parser (hoje), app mobile e aplicação desktop (em breve) — convergindo para um artefato de protocolo iHerbSpec, compartilhável entre cientistas e herbários](assets/diagrams/diagrama-herbflow-formatos.svg)
@@ -24,14 +24,14 @@ um gerador de artefato que você testa em campo.
 
 <div class="grid cards" markdown>
 
--   :material-rocket-launch-outline:{ .lg .middle } **Comece aqui**
+-   :material-rocket-launch-outline:{ .lg .middle } **Teste o fluxo**
 
     ---
 
-    Teste o fluxo inteiro com dados de exemplo prontos — sem coletar nada,
-    sem precisar de equipamento.
+    Percorra o passo a passo, do preenchimento da planilha até o artefato
+    final.
 
-    [:octicons-arrow-right-24: Primeiro teste](test-drive.md)
+    [:octicons-arrow-right-24: Começar pelo passo 1](planilha/index.md)
 
 -   :material-sitemap-outline:{ .lg .middle } **Entendendo o fluxo**
 

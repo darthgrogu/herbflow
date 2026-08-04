@@ -1,4 +1,4 @@
-# Planilha (metadados) — visão geral
+# Preparando a planilha — visão geral
 
 A planilha `herbflow_iHerbSpec.xlsm` é onde os **metadados** da coleta são
 registrados: sessão, instrumento, espécimes e a tabela de leituras esperadas.
@@ -22,7 +22,7 @@ Nesta seção:
   antes de abrir a planilha, e o passo obrigatório de desbloqueio do Windows.
 - [Usando o menu](usando-o-menu.md) — passo a passo, da configuração de
   sessão até gerar a tabela de coleta.
-- [A pasta de leituras (readings/)](pasta-de-leituras.md) — onde as leituras
+- [Preparando a pasta de leituras](pasta-de-leituras.md) — onde as leituras
   do equipamento vão ser guardadas, ao lado da planilha.
 - [Dicionário de campos](dicionario-de-campos.md) — todos os campos da
   planilha, com descrição, tipo e protocolo de origem.

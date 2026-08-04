@@ -3,9 +3,8 @@
 ## O que você precisa
 
 - Um computador com **Windows** e **Microsoft Excel** instalados.
-- Alguns minutos livres para o primeiro teste — pode ser com um dos datasets
-  de exemplo incluídos no pacote, sem precisar de equipamento nenhum (ver
-  [test-drive](../test-drive.md)).
+- Alguns minutos livres para percorrer o fluxo pela primeira vez — vale
+  fazer isso em escala reduzida, com poucos espécimes e poucas leituras.
 
 ## Antes de abrir a planilha: desbloqueie o arquivo
 

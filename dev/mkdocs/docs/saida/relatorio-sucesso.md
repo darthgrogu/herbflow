@@ -54,6 +54,10 @@ O relatório também traz um cabeçalho fixo lembrando que esta é uma
 **versão de teste** do kit — não um produto final; esse aviso continua
 visível mesmo no PDF exportado, de propósito.
 
-Ver também: [Limitações conhecidas](limitacoes.md), para os casos em que
-partes do relatório se comportam de forma diferente do esperado (ex.: lote
-com mais de um equipamento).
+!!! warning "Lote com mais de um equipamento"
+    A tabela "Equipamento e faixa espectral" (no Log de conversão) funciona
+    bem com qualquer combinação, e as duas pastas de artefato saem corretas
+    para todos os equipamentos. Mas os **gráficos do Relatório Espectral**
+    hoje só mostram leituras do InnoSpectra — o FieldSpec/ASD usa nomes de
+    coluna diferentes internamente, então essas leituras não aparecem nos
+    gráficos, mesmo tendo dado espectral real.

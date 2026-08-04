@@ -25,7 +25,7 @@ em **Gerenciar Espécimes**.
 | `measurementIndex` | iHerbSpec v1.2.1 | Obrigatório | TEXT | O índice do número de medição é anexado ao nome do arquivo base (Parte 3, Tabela 3.2: IDX) para associar corretamente cada linha de metadados ao seu respectivo arquivo de medição. |
 | `herbariumCode` | iHerbSpec v1.2.1 | Obrigatório | TEXT | Acrônimo para herbário ou coleção (código Index Herbariorum). |
 | `specimenId` | iHerbSpec v1.2.1 | Obrigatório | TEXT | Identificador único da amostra ou registro. |
-| `specimenIdDescription` | iHerbSpec v1.2.1 *(nome provisório)* | Obrigatório | TEXT | Tipo de identificador único da amostra ou registro. |
+| `specimenIdClass` | iHerbSpec v1.2.1 | Obrigatório | ENUM | Código de classe descrevendo o tipo de identificador fornecido em `specimenId`. Valores: `UUID`, `BarcodeId`, `PersistentId`, `CatalogNumber`, `CollectorNameAndNumber`, `AccessionNumber`, `TransientId`, `LocalDatabaseId`. |
 | `scientificName` | iHerbSpec v1.2.1 | Opcional | TEXT | Nome científico completo no nível de confiança mais baixo. |
 | `identificationQualifier` | iHerbSpec v1.2.1 | Opcional | TEXT | Incerteza na identificação taxonômica (Darwin Core). |
 | `identifiedBy` | iHerbSpec v1.2.1 | Opcional | TEXT | Pessoa/grupo que fez a identificação. |
@@ -91,9 +91,9 @@ configuração — ver nota ao final da tabela.
   prática, sem existir (ainda) no protocolo oficial: `filename_prefix`
   (chave de busca interna), `instrumentName` (rótulo do instrumento) e
   `isMounted` (se a exsicata já está montada).
-- **`specimenIdDescription`** é um caso intermediário: nasceu de feedback de
-  campo e reflete um qualificador que o próprio protocolo está considerando
-  — o nome ainda pode mudar numa revisão futura do iHerbSpec.
+- **`specimenIdClass`** é um caso intermediário: nasceu de feedback de campo e
+  reflete um qualificador que o próprio protocolo está considerando — o nome
+  ainda pode mudar numa revisão futura do iHerbSpec.
 
 ## Novidades recentes
 
@@ -102,7 +102,10 @@ já usou a planilha antes:
 
 - **`isMounted`** e o código de tecido **`TG` (Twig/Galho)** são campos
   novos, adicionados a partir de feedback de coleta real.
-- **`specimenIdDescription`** é o nome atual do campo que já foi chamado de
-  `specimenIdType` — mesmo significado, só o rótulo mudou.
+- **`specimenIdClass`** é o nome atual do campo que já foi chamado de
+  `specimenIdType` e, depois, `specimenIdDescription` — mesmo significado, só
+  o rótulo mudou. Ele agora é **obrigatório** nas leituras de tecido e de
+  papel; só as leituras de referência (branco/preto) são isentas. Planilhas
+  antigas, sem essa coluna, são recusadas pelo gerador de artefato.
 - **`referenceSerialNumber`** (serial do padrão de referência calibrado) foi
   removido temporariamente do template — não é um campo esperado no momento.

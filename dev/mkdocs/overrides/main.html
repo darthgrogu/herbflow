@@ -13,11 +13,16 @@
   CTA de download (revisão 2026-07-21, ver §8.14; simplificado em §8.19
   quando o guia offline foi removido -- não existe mais variante de release
   a diferenciar, então o CTA aparece sempre, sem condicional).
+
+  Texto revisado em 2026-08-04 (ver CLAUDE.md §8.23): a frase genérica "guia
+  e pacote ainda estão em construção" foi trocada por algo acionável --
+  qual é a versão atual do pacote (config.extra.package_version, ver
+  mkdocs.yml -- atualizar lá a cada release, não aqui).
 #}
 {% block announce %}
 <div class="dev-banner" role="note">
   <span class="dev-banner__tag">Em desenvolvimento</span>
-  Este guia acompanha o <strong>pacote de testes</strong> — guia e pacote ainda estão em construção.
+  Versão atual do pacote: <strong>{{ config.extra.package_version }}</strong>
   <a class="dev-banner__cta" href="{{ 'baixe-o-pacote/' | url }}">⬇ Baixar o pacote</a>
 </div>
 {% endblock %}

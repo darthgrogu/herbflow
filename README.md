@@ -4,7 +4,7 @@ O **herbflow** reúne duas ferramentas para testar o fluxo de coleta de dados
 espectrais (NIR) de espécimes de herbário: uma **planilha** para registrar os
 metadados da coleta (`herbflow_iHerbSpec.xlsm`) e um **gerador de artefato**
 que junta a planilha preenchida com as leituras do equipamento
-(`iherbspec_parser.exe`), produzindo um pacote de dados organizado e pronto
+(`HerbFlow_iHerbSpec_Parser.exe`), produzindo um pacote de dados organizado e pronto
 para arquivar/compartilhar.
 
 ![Planilha e leituras do equipamento, mais o gerador de artefato com o protocolo iHerbSpec, resulta no artefato de saída](dev/mkdocs/docs/assets/diagrams/diagrama-equacao.svg)
@@ -25,12 +25,13 @@ parser, o artefato de saída) está no **[guia de uso online](https://darthgrogu
 
 **Não é necessário clonar ou baixar o código deste repositório.**
 
-**[⬇️ Baixar herbflow-nir-collection-kit-v0.1.0.zip](../../releases/download/v0.1.0/herbflow-nir-collection-kit-v0.1.0.zip)**
+**[⬇️ Baixar herbflow-nir-collection-kit-v0.2.0.zip](../../releases/download/v0.2.0/herbflow-nir-collection-kit-v0.2.0.zip)**
 (ou veja todas as versões na aba [Releases](../../releases))
 
-O pacote já traz a planilha (`.xlsm`), o gerador de artefato (`.exe`) e dois
-datasets de exemplo prontos para testar sem precisar de equipamento. O guia
-de uso é só online (link acima) — o pacote traz apenas um atalho pra ele.
+O pacote traz as duas ferramentas do fluxo: a planilha de metadados
+(`herbflow_iHerbSpec.xlsm`) e o gerador de artefato
+(`HerbFlow_iHerbSpec_Parser.exe`). O guia de uso é só online (link acima) —
+o pacote traz apenas um atalho pra ele.
 
 ## Algo deu errado no seu teste?
 

@@ -1,4 +1,4 @@
-# A pasta de leituras (readings/)
+# Preparando a pasta de leituras (readings/)
 
 Ainda na preparação local — junto com a planilha — vale já definir **onde** as
 leituras do equipamento vão ser guardadas: uma pasta chamada `readings/`, ao

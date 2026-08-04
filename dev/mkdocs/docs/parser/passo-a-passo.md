@@ -1,6 +1,6 @@
 # Rodando o gerador de artefato
 
-Abra `iherbspec_parser.exe`. A janela tem 3 passos sequenciais:
+Abra `HerbFlow_iHerbSpec_Parser.exe`. A janela tem 3 passos sequenciais:
 
 1. **PASSO 1. Planilha de metadados** — escolha o arquivo da planilha
    preenchida (`.xlsx`/`.xlsm`/`.xls`/`.csv`). O programa confirma se todas as
@@ -21,7 +21,7 @@ Abra `iherbspec_parser.exe`. A janela tem 3 passos sequenciais:
      padrão. O artefato bruto é sempre gerado; desmarcar esta opção pula o
      processamento de limpeza/unificação das leituras (mais rápido, mas sem
      a pasta `cleaned/` nem os gráficos do relatório — ver
-     [Artefato de saída](../saida/index.md)).
+     [O artefato de saída](../saida/index.md)).
    - **Equipamento** — combobox para sobrepor manualmente a detecção
      automática, útil se o campo `instrumentModel` da planilha não for
      reconhecido (ver [Correspondência entre planilha e leituras](../coleta/correspondencia-arquivos.md)).

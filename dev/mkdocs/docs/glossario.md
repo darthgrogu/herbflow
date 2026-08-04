@@ -10,14 +10,14 @@ cobre o vocabulário do processo, não coluna por coluna.
 : O resultado da geração do parser: duas pastas, uma com os arquivos de
   leitura originais renomeados (**bruto**) e outra com as leituras
   unificadas e prontas para análise (**limpo**). Ver
-  [Estrutura de pastas](saida/estrutura-pastas.md).
+  [O artefato de saída](saida/index.md).
 
 **`filename_prefix`**
 : Chave de busca interna que liga uma linha da planilha aos arquivos físicos
   de leitura. Não é o nome de arquivo final do protocolo. Ver
   [Dicionário de campos](planilha/dicionario-de-campos.md).
 
-**Gerador de artefato** (`iherbspec_parser.exe`)
+**Gerador de artefato** (`HerbFlow_iHerbSpec_Parser.exe`)
 : A ferramenta que lê a planilha preenchida + a pasta `readings/` e produz
   o artefato final. Ver [Gerador de artefato](parser/index.md).
 

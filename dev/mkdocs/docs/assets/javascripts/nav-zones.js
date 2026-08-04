@@ -1,8 +1,9 @@
 /* =========================================================================
    nav-zones.js — divide o menu lateral em zonas visuais (ver CLAUDE.md §8.5/§8.8)
-   - Topo:  páginas de entrada (Início, Baixe o pacote, Comece por aqui)
-   - Fluxo: os passos numerados "N. ..." (1. Planilha ... 4. Artefato de saída),
-            cada um com sua própria cor (nav-flow-1..4) e um rótulo de zona
+   - Topo:  páginas de entrada (Introdução, Entendendo o fluxo)
+   - Fluxo: os passos numerados "N. ..." (1. Preparando a planilha ...
+            3. Gerando o artefato), cada um com sua própria cor
+            (nav-flow-1..N) e um rótulo de zona
    - Resto: páginas soltas depois do fluxo (FAQ, Glossário, ...), sem destaque
 
    As zonas são detectadas pelo RÓTULO do item (os passos do fluxo começam com
@@ -103,7 +104,7 @@
       // Glossário, etc.) ficam como "mais páginas associadas", sem rótulo
       // nem cor esmaecida (decisão de 2026-07-19) -- ver extra.css.
       list.insertBefore(
-        makeZoneLabel("O fluxo", "siga na ordem, ponta a ponta"),
+        makeZoneLabel("Teste o fluxo", "siga o passo a passo"),
         flow[0]
       );
 

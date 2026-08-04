@@ -1,8 +1,8 @@
-# Conversão (Parser) — visão geral
+# Gerando o artefato — visão geral
 
-O gerador de artefato (`iherbspec_parser.exe`) é a ferramenta que junta a
-planilha preenchida com a pasta `readings/` e produz o artefato final de
-dados — organizado, com a nomenclatura do protocolo de referência (hoje o
+O gerador de artefato (`HerbFlow_iHerbSpec_Parser.exe`) é a ferramenta que
+junta a planilha preenchida com a pasta `readings/` e produz o artefato final
+de dados — organizado, com a nomenclatura do protocolo de referência (hoje o
 **iHerbSpec**), e com um relatório detalhado do que foi processado.
 
 > É aqui que o protocolo entra em cena. Hoje a conversão segue o iHerbSpec,
@@ -11,7 +11,14 @@ dados — organizado, com a nomenclatura do protocolo de referência (hoje o
 > nos próximos testes.
 
 Ele roda como uma janela única, com **3 passos sequenciais** que precisam ser
-conferidos antes de gerar. Ver [Passo a passo](passo-a-passo.md).
+conferidos antes de gerar.
 
-Quer testar o gerador sem coletar nada primeiro? Veja o
-[test-drive com os datasets de exemplo](../test-drive.md).
+Nesta seção:
+
+- [Rodando o gerador](passo-a-passo.md) — os 3 passos da janela, um a um.
+- [O artefato de saída](../saida/index.md) — o que o gerador produz: as duas
+  pastas, e como carregar o resultado em Python ou R.
+- [Relatório de sucesso](../saida/relatorio-sucesso.md) — o que o
+  `RELATORIO.html` mostra quando o lote é aceito.
+- [Relatório de rejeição](../saida/relatorio-rejeicao.md) — o que olhar
+  quando o lote não é aceito.

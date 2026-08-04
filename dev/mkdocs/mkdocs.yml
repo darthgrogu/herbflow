@@ -77,6 +77,13 @@ theme:
 # mecanismo NATIVO do Material -- ver overrides/partials/alternate.html
 # (adiciona suporte a `disabled: true`, já que só pt-BR está pronto).
 extra:
+  # Versão do PACOTE (.zip) atual -- não é a versão do guia (que é sempre a
+  # mais recente publicada). Usada só no banner (overrides/main.html) via
+  # `config.extra.package_version`, fonte única para não precisar editar o
+  # texto do template a cada release. `docs/baixe-o-pacote.md` (nome do
+  # arquivo .zip, URL do Release) continua manual -- é conteúdo Markdown, não
+  # passa por Jinja; atualizar os dois juntos ao preparar uma release.
+  package_version: "0.2.0"
   alternate:
     - name: Português (BR)
       link: .
@@ -133,34 +140,34 @@ nav:
   # alcançável pelo botão do header (banner) e pelo hero da Introdução -- fica
   # fora do nav (gera só um log INFO, não erro sob --strict).
   - Introdução: index.md
-  - Comece por aqui: test-drive.md
   - Entendendo o fluxo: entendendo-o-fluxo.md
-  - 1. Planilha (metadados):
+  # Os 3 passos abaixo formam a zona "Teste o fluxo" do menu (nav-zones.js
+  # detecta pelo prefixo "N. " do rótulo). Nomes orientados à AÇÃO -- o
+  # testador tem que sentir que está seguindo um passo a passo, não lendo
+  # uma lista de ferramentas (decisão de 2026-08-04, ver CLAUDE.md §8.22).
+  - 1. Preparando a planilha:
       # Sem rótulo explícito na visão geral de propósito (revisão de
       # 2026-07-23, ver CLAUDE.md §8.18): item sem "Label:" faz o MkDocs usar
-      # o H1 da própria página como título -- cada uma tem um H1 distinto
-      # ("Planilha (metadados) — visão geral" etc.), evitando que os botões
-      # Anterior/Próxima do rodapé (que usam esse título, não o rótulo do
-      # nav) mostrem "Visão geral" repetido e sem contexto nas 4 seções.
+      # o H1 da própria página como título -- cada uma tem um H1 distinto,
+      # evitando que os botões Anterior/Próxima do rodapé (que usam esse
+      # título, não o rótulo do nav) mostrem "Visão geral" repetido.
       - planilha/index.md
       - Requisitos e desbloqueio: planilha/requisitos-desbloqueio.md
       - Usando o menu: planilha/usando-o-menu.md
-      - A pasta de leituras (readings/): planilha/pasta-de-leituras.md
+      - Preparando a pasta de leituras: planilha/pasta-de-leituras.md
       - Dicionário de campos: planilha/dicionario-de-campos.md
-  - 2. Coleta:
+  - 2. Fazendo a coleta:
       - coleta/index.md
       - Correspondência planilha ↔ leituras: coleta/correspondencia-arquivos.md
       - "Coleta real: iHerbSpec + InnoSpectra + INPA": coleta/exemplo-inpa.md
-  - 3. Conversão (Parser):
+  # O artefato de saída virou subitem deste passo (antes era o passo 4):
+  # gerar o artefato É o que o parser faz, não uma etapa à parte.
+  - 3. Gerando o artefato:
       - parser/index.md
-      - Passo a passo: parser/passo-a-passo.md
-  - 4. Artefato de saída:
-      - saida/index.md
-      - Estrutura de pastas: saida/estrutura-pastas.md
-      - Scripts de importação (Python e R): saida/scripts-de-importacao.md
+      - Rodando o gerador: parser/passo-a-passo.md
+      - O artefato de saída: saida/index.md
       - "Relatório de sucesso (RELATORIO.html)": saida/relatorio-sucesso.md
       - Relatório de rejeição: saida/relatorio-rejeicao.md
-      - Limitações conhecidas: saida/limitacoes.md
   - Perguntas frequentes: faq.md
   - Glossário: glossario.md
   - Feedback: feedback.md
