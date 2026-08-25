@@ -25,7 +25,7 @@ parser, o artefato de saída) está no **[guia de uso online](https://darthgrogu
 
 **Não é necessário clonar ou baixar o código deste repositório.**
 
-**[⬇️ Baixar herbflow-nir-collection-kit-v0.2.0.zip](../../releases/download/v0.2.0/herbflow-nir-collection-kit-v0.2.0.zip)**
+**[⬇️ Baixar herbflow-nir-collection-kit-v0.2.1.zip](../../releases/download/v0.2.1/herbflow-nir-collection-kit-v0.2.1.zip)**
 (ou veja todas as versões na aba [Releases](../../releases))
 
 O pacote traz as duas ferramentas do fluxo: a planilha de metadados

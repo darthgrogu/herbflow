@@ -11,7 +11,7 @@ metadados (`herbflow_iHerbSpec.xlsm`) e o gerador de artefato
    [1. Preparando a planilha](planilha/index.md) — vale percorrê-lo em escala
    reduzida antes da sua primeira coleta de verdade.
 
-[⬇ Baixar herbflow-nir-collection-kit-v0.2.0.zip](https://github.com/darthgrogu/herbflow-nir-collection-kit/releases/download/v0.2.0/herbflow-nir-collection-kit-v0.2.0.zip){ .md-button .md-button--primary }
+[⬇ Baixar herbflow-nir-collection-kit-v0.2.1.zip](https://github.com/darthgrogu/herbflow-nir-collection-kit/releases/download/v0.2.1/herbflow-nir-collection-kit-v0.2.1.zip){ .md-button .md-button--primary }
 
 ## Atualizações
 
