@@ -1,6 +1,6 @@
 # Gerando o artefato — visão geral
 
-O gerador de artefato (`HerbFlow_iHerbSpec_Parser.exe`) é a ferramenta que
+O gerador de artefato (`HerbFlow.exe`) é a ferramenta que
 junta a planilha preenchida com a pasta `readings/` e produz o artefato final
 de dados — organizado, com a nomenclatura do protocolo de referência (hoje o
 **iHerbSpec**), e com um relatório detalhado do que foi processado.

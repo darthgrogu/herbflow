@@ -21,7 +21,7 @@ testar o caminho de coleta de ponta a ponta:
 - **Planilha de coleta** (`herbflow_iHerbSpec.xlsm`) — usada durante a coleta
   em campo/bancada para registrar os metadados de cada leitura (espécime,
   sessão, instrumento, tipo de tecido, etc.).
-- **Gerador de artefato** (`HerbFlow_iHerbSpec_Parser.exe`) — depois da coleta,
+- **Gerador de artefato** (`HerbFlow.exe`) — depois da coleta,
   junta a planilha preenchida com os arquivos de leitura do equipamento e produz
   o pacote final de dados, organizado e pronto para arquivar/compartilhar.
 

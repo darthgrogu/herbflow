@@ -1,6 +1,6 @@
 # Rodando o gerador de artefato
 
-Abra `HerbFlow_iHerbSpec_Parser.exe`. A janela tem 3 passos sequenciais:
+Abra `HerbFlow.exe`. A janela tem 3 passos sequenciais:
 
 1. **PASSO 1. Planilha de metadados** — escolha o arquivo da planilha
    preenchida (`.xlsx`/`.xlsm`/`.xls`/`.csv`). O programa confirma se todas as

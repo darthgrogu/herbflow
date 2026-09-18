@@ -2,7 +2,7 @@
 
 O pacote de teste (`.zip`) contém as duas ferramentas do fluxo: a planilha de
 metadados (`herbflow_iHerbSpec.xlsm`) e o gerador de artefato
-(`HerbFlow_iHerbSpec_Parser.exe`), além de um atalho para este guia.
+(`HerbFlow.exe`), além de um atalho para este guia.
 
 1. Baixe o `.zip` pelo botão abaixo (ou veja todas as versões na
    [aba Releases](https://github.com/darthgrogu/herbflow-nir-collection-kit/releases)).

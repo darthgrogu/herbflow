@@ -1,6 +1,6 @@
 # herbflow NIR Collection Kit
 
-O **herbflow** é um aplicativo desktop único (`HerbFlow_iHerbSpec_Parser.exe`)
+O **herbflow** é um aplicativo desktop único (`HerbFlow.exe`)
 para testar o fluxo de coleta de dados espectrais (NIR) de espécimes de
 herbário: uma aba **Coleta** para registrar os metadados da amostra e uma aba
 **Conversão** que junta esses metadados com as leituras do equipamento,
@@ -29,7 +29,7 @@ saída) está no **[guia de uso online](https://darthgrogu.github.io/herbflow-ni
 **[⬇️ Baixar herbflow-nir-collection-kit-v0.3.0.zip](../../releases/download/v0.3.0/herbflow-nir-collection-kit-v0.3.0.zip)**
 (ou veja todas as versões na aba [Releases](../../releases))
 
-O pacote traz só o aplicativo (`HerbFlow_iHerbSpec_Parser.exe`) — nenhuma
+O pacote traz só o aplicativo (`HerbFlow.exe`) — nenhuma
 planilha, nenhuma instalação de Python necessária. O guia de uso é só online
 (link acima) — o pacote traz apenas um atalho pra ele.
 
@@ -44,5 +44,5 @@ enviou o pacote, ou abra uma [Issue](../../issues) neste repositório.
 
 O código deste repositório (scripts de empacotamento e documentação) é
 distribuído sob a licença MIT — veja [`LICENSE`](LICENSE). O aplicativo
-(`HerbFlow_iHerbSpec_Parser.exe`) vem de um projeto separado, com seu próprio
+(`HerbFlow.exe`) vem de um projeto separado, com seu próprio
 histórico e decisões de licenciamento.

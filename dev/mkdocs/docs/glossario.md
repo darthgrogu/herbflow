@@ -17,7 +17,7 @@ cobre o vocabulário do processo, não coluna por coluna.
   de leitura. Não é o nome de arquivo final do protocolo. Ver
   [Dicionário de campos](planilha/dicionario-de-campos.md).
 
-**Gerador de artefato** (`HerbFlow_iHerbSpec_Parser.exe`)
+**Gerador de artefato** (`HerbFlow.exe`)
 : A ferramenta que lê a planilha preenchida + a pasta `readings/` e produz
   o artefato final. Ver [Gerador de artefato](parser/index.md).
 
