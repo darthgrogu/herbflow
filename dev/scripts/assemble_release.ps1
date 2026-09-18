@@ -72,8 +72,14 @@ $PackageDir  = Join-Path $ReleaseRoot $PackageName
 $ZipPath     = Join-Path $ReleaseRoot "$PackageName.zip"
 
 # --- 1. Localizar o .exe buildado -------------------------------------------
-# Nome canônico é HerbFlow_iHerbSpec_Parser.exe desde 2026-08-03 (renomeado do
-# antigo iherbspec_parser.exe -- ver pytkinter_iherbspec_parser/CLAUDE.md §55.3).
+# Nome de origem em dist/ ainda é HerbFlow_iHerbSpec_Parser.exe (desde
+# 2026-08-03 -- ver pytkinter_iherbspec_parser/CLAUDE.md §55.3). Renomeado
+# PARA "HerbFlow.exe" só na hora de empacotar (pedido do mantenedor,
+# 2026-09-18) -- o nome de origem em dist/ só vai mudar quando o mantenedor
+# ajustar scripts/build_exe.ps1 (repo de origem) pra já gerar com esse nome;
+# até lá, $PackagedExeName é a única linha que precisa mudar se o nome de
+# empacotamento for revisto de novo.
+$PackagedExeName = "HerbFlow.exe"
 $exeCandidate = Join-Path $ParserDist "HerbFlow_iHerbSpec_Parser.exe"
 if (-not (Test-Path $exeCandidate)) {
     Write-Error "HerbFlow_iHerbSpec_Parser.exe não encontrado em $ParserDist. Rode o build do PyInstaller no repo pytkinter_iherbspec_parser primeiro (scripts/build_exe.ps1)."
@@ -96,7 +102,7 @@ if (Test-Path $PackageDir) {
 }
 New-Item -ItemType Directory -Force -Path $PackageDir | Out-Null
 
-Copy-Item $exeCandidate (Join-Path $PackageDir "HerbFlow_iHerbSpec_Parser.exe")
+Copy-Item $exeCandidate (Join-Path $PackageDir $PackagedExeName)
 
 # Atalho na raiz do pacote apontando pro guia ONLINE (decisão de 2026-07-29,
 # ver CLAUDE.md §8.19) -- não builda/embute mais nenhum site MkDocs no zip.
