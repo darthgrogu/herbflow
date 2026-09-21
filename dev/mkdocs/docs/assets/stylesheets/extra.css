@@ -212,22 +212,134 @@
       comentário HTML logo abaixo dele em docs/index.md.
    ------------------------------------------------------------------------- */
 
-/* Hero: botões lado a lado + nota de versão abaixo, tudo centralizado */
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0.9rem;
-  margin: 1.3rem 0 0.2rem;
+/* Faixa-herói full-bleed com fundo animado (2026-09-21, v2 -- ver
+   CLAUDE.md §13). Substitui o hero anterior (botões + diagrama estático
+   logo abaixo) por uma banda que sangra até a borda da tela, com uma rede
+   de pontos/linhas à deriva ao fundo -- pedido do mantenedor depois de
+   achar o diagrama de caixas pouco atraente como primeira impressão.
+
+   Técnica de "full-bleed breakout": a banda vive dentro da coluna central
+   do tema (largura limitada), então usamos `width: 100vw` + `margin-left/
+   right: calc(50% - 50vw)` para escapar da coluna e ocupar a largura real
+   da viewport. Esse cálculo funciona independente da largura da coluna
+   (resolve sempre para as bordas verdadeiras da tela, contanto que a coluna
+   esteja centralizada, que é o caso aqui) -- não depende de `position:
+   relative`/`left:50%` em elemento algum, então não tem o risco de resolver
+   contra o "containing block" errado. Fundo FIXO (gradiente verde-floresta
+   -> teal), independente do alternador claro/escuro do tema: é um "momento
+   de marca", não conteúdo de leitura, então não precisa seguir o esquema de
+   cores do leitor -- e isso também evita ter que fazer a rede de fundo (um
+   SVG externo, carregado via `background-image`, que não enxerga as custom
+   properties desta página) se adaptar a dois temas. */
+/* `100vw` inclui a largura da barra de rolagem vertical (quando ela existe),
+   então o breakout abaixo consegue transbordar a página por alguns px --
+   confirmado medindo `document.documentElement.scrollWidth` vs
+   `clientWidth` no navegador (8px de sobra). Trava aqui, no body, em vez de
+   reduzir a largura da banda (que voltaria a não encostar na borda real). */
+body {
+  overflow-x: hidden;
 }
-.hero-cta .md-button--primary {
+.hero-banner {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -0.6rem; /* cancela o .md-main__inner margin-top -- cola no cabeçalho */
+  margin-bottom: 2.2rem;
+  padding: 3.4rem 1.5rem 3.1rem;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(160deg, #16281a 0%, #2f5233 55%, #1f6f78 100%);
+  text-align: center;
+}
+/* Rede de pontos/linhas à deriva -- SVG próprio, com a animação definida
+   DENTRO do arquivo (mesma razão de sempre: um `background-image` externo
+   isola o documento SVG do CSS desta página, só o `<style>` interno dele
+   anima de verdade -- ver diagrama-fluxo.svg/CLAUDE.md §12 pro mesmo
+   raciocínio). `opacity` aqui é da CAMADA toda, não interfere na opacidade
+   já variada de cada ponto/linha dentro do SVG. */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../diagrams/hero-network-bg.svg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.hero-banner__inner {
+  position: relative; /* fica acima da camada ::before */
+  z-index: 1;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.md-typeset .hero-banner__inner h1 {
+  color: #fff;
+  margin-top: 0;
+}
+.md-typeset .hero-banner__inner p {
+  color: #e9f3ec;
+}
+.hero-banner__inner .md-button {
+  margin: 0.3rem 0.4rem;
+}
+.hero-banner__inner .md-button--primary {
   font-size: 1.05rem;
   padding: 0.7rem 1.6rem;
 }
-.hero-cta__meta {
-  flex-basis: 100%;
-  font-size: 0.78rem;
-  color: var(--md-default-fg-color--light);
+/* CTA primário com um brilho pulsante sutil -- reforça "clique aqui" sem
+   competir com a rede de fundo (que já se move sozinha). Guardado por
+   prefers-reduced-motion, mesmo padrão do pulso em diagrama-fluxo.svg. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-banner__inner .md-button--primary {
+    animation: cta-glow 2.6s ease-in-out infinite;
+  }
+}
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(82, 183, 136, 0.55); }
+  50% { box-shadow: 0 0 22px rgba(82, 183, 136, 0.6); }
+}
+/* Botão secundário ("Guia rápido"): contraste próprio contra o fundo
+   escuro fixo, já que o estilo padrão do tema segue a paleta do leitor
+   (que pode ser clara), não a do hero. */
+.hero-banner__inner .md-button:not(.md-button--primary) {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.hero-banner__inner .md-button:not(.md-button--primary):hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.hero-banner__meta {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: #cfe3d6;
+}
+
+/* O botão "editar esta página" (content.action.edit) é um <a> FLUTUANTE
+   (`float: right`) que o tema insere antes de qualquer outra coisa em
+   `.md-content__inner` -- normalmente ele fica ao lado do H1 na mesma
+   linha, discreto. Como nesta página o H1 agora mora DENTRO do
+   `.hero-banner` (não mais irmão direto do botão), ele ficou "órfão":
+   sozinho numa tira em branco acima do hero. `:has()` restringe o
+   reposicionamento só a esta página (qualquer `.md-content__inner` que
+   contenha um `.hero-banner` como filho direto) -- nas demais páginas do
+   guia o botão continua com o comportamento padrão do tema, sem risco. Sem
+   suporte a `:has()` (navegador muito antigo), degrada de volta pro
+   posicionamento padrão do tema -- não quebra, só fica menos polido. */
+.md-content__inner:has(> .hero-banner) {
+  position: relative;
+}
+.md-content__inner:has(> .hero-banner) > .md-content__button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.75);
+}
+.md-content__inner:has(> .hero-banner) > .md-content__button:hover {
+  color: #fff;
 }
 
 /* Vitrine de funcionalidades: 2x2 (1 coluna no celular), cada tile com área
