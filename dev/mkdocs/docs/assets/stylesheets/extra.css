@@ -122,6 +122,11 @@
   width: 100%;
   height: auto;
 }
+.md-typeset figure.hero-diagram figcaption {
+  font-size: 0.82rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.5rem;
+}
 
 /* Margem à direita do menu lateral (sidebar primária), pra não ficar colado
    na barra de rolagem quando ela aparece (telas mais baixas/conteúdo do menu
@@ -194,6 +199,105 @@
    aba; o resto é "mais páginas associadas", sem rótulo nem cor esmaecida
    (decisão de 2026-07-19, mantida). A margem própria de cada bloco (acima)
    já dá a separação visual entre elas e essas páginas. */
+
+/* -------------------------------------------------------------------------
+   4. Homepage (Introdução) -- hero de download + vitrine de funcionalidades
+      (2026-09-21). Pedido do mantenedor: a maioria de quem abre o link só
+      quer baixar o pacote, e os antigos `.grid.cards` (ícone pequeno + texto)
+      pareciam "cara de documentação técnica" -- trocados por blocos maiores
+      com espaço reservado pra screenshot. O placeholder de imagem NUNCA é um
+      `<img>` de verdade apontando pra um arquivo inexistente (isso quebraria
+      `mkdocs build --strict`, ver assets/images/README.md) -- é um bloco
+      só-CSS, com o caminho exato de cada screenshot esperado documentado no
+      comentário HTML logo abaixo dele em docs/index.md.
+   ------------------------------------------------------------------------- */
+
+/* Hero: botões lado a lado + nota de versão abaixo, tudo centralizado */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 1.3rem 0 0.2rem;
+}
+.hero-cta .md-button--primary {
+  font-size: 1.05rem;
+  padding: 0.7rem 1.6rem;
+}
+.hero-cta__meta {
+  flex-basis: 100%;
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Vitrine de funcionalidades: 2x2 (1 coluna no celular), cada tile com área
+   de screenshot + legenda curta -- lê como página de produto, não como
+   referência técnica. */
+.feature-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin: 1.6rem 0;
+}
+@media (max-width: 600px) {
+  .feature-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+.feature-tile {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--md-default-bg-color);
+}
+.feature-tile__body {
+  padding: 0.9rem 1.1rem 1.1rem;
+}
+.feature-tile__body strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  color: var(--md-primary-fg-color);
+}
+.feature-tile__body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Espaço reservado pro screenshot -- estilizado de propósito como elemento
+   de design (gradiente suave + ícone), não como um aviso de "TODO" cru. */
+.shot-placeholder {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: linear-gradient(135deg, var(--md-code-bg-color), var(--md-default-bg-color));
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.shot-placeholder__icon {
+  font-size: 1.9rem;
+  opacity: 0.85;
+}
+.shot-placeholder__label {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Faixa de download repetida no fim da vitrine -- reforça o CTA pra quem já
+   rolou a página sem clicar no botão do topo. */
+.cta-band {
+  text-align: center;
+  background: var(--md-code-bg-color);
+  border-radius: 0.75rem;
+  padding: 1.6rem 1.2rem;
+  margin: 1.8rem 0;
+}
+.cta-band h3 {
+  margin-top: 0;
+}
 
 /* Checklists (pymdownx.tasklist + checklist-progress.js, 2026-09-21) --
    contador de progresso injetado ANTES da lista, link de reset DEPOIS. */

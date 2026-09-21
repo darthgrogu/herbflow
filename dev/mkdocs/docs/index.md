@@ -4,51 +4,102 @@ hide:
   - toc
 ---
 
-# herbflow
+# HerbFlow
 
-O **herbflow** é um fluxo para coletar dados espectrais de espécimes de
-herbário e transformá-los num artefato padronizado, pronto para arquivar e
-compartilhar. Este pacote é a **primeira forma** desse fluxo — uma planilha e
-um gerador de artefato que você testa em campo.
+Um aplicativo desktop único para coletar metadados, fotos e leituras
+espectrais de espécimes de herbário — e gerar um artefato padronizado,
+pronto para arquivar e compartilhar.
 
-[⬇ Baixar o pacote de teste](baixe-o-pacote.md){ .md-button .md-button--primary }
-[Entender o fluxo :octicons-arrow-right-24:](entendendo-o-fluxo.md){ .md-button }
+<div class="hero-cta" markdown>
+
+[⬇ Baixar o HerbFlow](baixe-o-pacote.md){ .md-button .md-button--primary }
+[🚀 Guia rápido — 15 min](guia-rapido.md){ .md-button }
+
+v0.3.0 · Windows · gratuito
+{: .hero-cta__meta }
+
+</div>
 
 <figure markdown="span" class="hero-diagram">
-  ![O mesmo fluxo herbflow em três formatos — planilha e parser (hoje), app mobile e aplicação desktop (em breve) — convergindo para um artefato de protocolo iHerbSpec, compartilhável entre cientistas e herbários](assets/diagrams/diagrama-herbflow-formatos.svg)
+![Fluxo dentro do HerbFlow: aba Coleta, leituras no equipamento, pasta de leituras, aba Conversão, duas pastas de saída](assets/diagrams/diagrama-fluxo.svg)
+<figcaption>Metadados, fotos e leituras — tudo em um único fluxo, dentro do mesmo app.</figcaption>
 </figure>
 
 ---
 
-## Por onde começar
+## O que você faz com o HerbFlow
 
-<div class="grid cards" markdown>
+<div class="feature-showcase">
+  <div class="feature-tile">
+    <div class="shot-placeholder">
+      <span class="shot-placeholder__icon">🗂️</span>
+      <span class="shot-placeholder__label">Captura de tela em breve</span>
+    </div>
+    <div class="feature-tile__body">
+      <strong>Cadastrar espécimes</strong>
+      <p>Sessão, taxonomia e tecido — direto nos campos do protocolo, na aba Coleta.</p>
+    </div>
+  </div>
+  <div class="feature-tile">
+    <div class="shot-placeholder">
+      <span class="shot-placeholder__icon">📷</span>
+      <span class="shot-placeholder__label">Captura de tela em breve</span>
+    </div>
+    <div class="feature-tile__body">
+      <strong>Foto + ponto de leitura</strong>
+      <p>Marque, na própria imagem do espécime, exatamente onde cada leitura foi feita.</p>
+    </div>
+  </div>
+  <div class="feature-tile">
+    <div class="shot-placeholder">
+      <span class="shot-placeholder__icon">🔄</span>
+      <span class="shot-placeholder__label">Captura de tela em breve</span>
+    </div>
+    <div class="feature-tile__body">
+      <strong>Tudo em um só app</strong>
+      <p>A aba Conversão junta metadados e leituras do equipamento — sem planilha separada.</p>
+    </div>
+  </div>
+  <div class="feature-tile">
+    <div class="shot-placeholder">
+      <span class="shot-placeholder__icon">📦</span>
+      <span class="shot-placeholder__label">Captura de tela em breve</span>
+    </div>
+    <div class="feature-tile__body">
+      <strong>Artefato compartilhável</strong>
+      <p>Um pacote de dados organizado, pronto para arquivar ou repassar a outro pesquisador.</p>
+    </div>
+  </div>
+</div>
 
--   :material-rocket-launch-outline:{ .lg .middle } **Teste o fluxo**
+<!--
+  Screenshots pendentes (convenção normal, ver assets/images/README.md) --
+  quando cada um existir, troque o .shot-placeholder correspondente acima
+  pela tag <img> abaixo (caminho + alt text já prontos):
 
-    ---
+  aba-coleta/cadastro-especime.png
+    -> <img src="assets/images/aba-coleta/cadastro-especime.png" alt="Cadastro de um espécime na aba Coleta">
+  aba-coleta/foto-marcacao.png
+    -> <img src="assets/images/aba-coleta/foto-marcacao.png" alt="Foto de um espécime com o ponto de leitura marcado">
+  aba-conversao/tela-conversao.png
+    -> <img src="assets/images/aba-conversao/tela-conversao.png" alt="Aba Conversão com a pré-checagem OK, pronta para gerar">
+  aba-conversao/artefato-pasta.png
+    -> <img src="assets/images/aba-conversao/artefato-pasta.png" alt="Pastas do artefato de saída gerado pelo HerbFlow">
+-->
 
-    Percorra o passo a passo, do preenchimento da planilha até o artefato
-    final.
+<div class="cta-band" markdown>
 
-    [:octicons-arrow-right-24: Começar pelo passo 1](planilha/index.md)
+### Pronto para testar?
 
--   :material-sitemap-outline:{ .lg .middle } **Entendendo o fluxo**
+O pacote roda direto no Windows, sem instalação.
 
-    ---
-
-    O que é o herbflow, as duas ferramentas deste pacote e para onde o fluxo
-    está indo.
-
-    [:octicons-arrow-right-24: Entender o fluxo](entendendo-o-fluxo.md)
-
--   :material-message-text-outline:{ .lg .middle } **Feedback**
-
-    ---
-
-    Encontrou um problema ou tem uma sugestão? Qualquer retorno seu é valioso
-    para aprimorar a ferramenta.
-
-    [:octicons-arrow-right-24: Enviar feedback](feedback.md)
+[⬇ Baixar o HerbFlow](baixe-o-pacote.md){ .md-button .md-button--primary }
 
 </div>
+
+## Quer entender melhor antes?
+
+- [Entendendo o fluxo](entendendo-o-fluxo.md) — o que é o HerbFlow, as duas
+  abas do app e para onde o projeto está indo.
+- [Feedback](feedback.md) — encontrou um problema ou tem uma sugestão?
+  Qualquer retorno seu é valioso para aprimorar a ferramenta.
