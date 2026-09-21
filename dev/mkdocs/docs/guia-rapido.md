@@ -2,12 +2,18 @@
 
 Esta página é uma checklist — marque cada passo conforme for realizando.
 Seu progresso fica salvo neste navegador, então você pode fechar e voltar
-depois de onde parou. Em ~10-15 minutos você vai ter gerado seu primeiro
-artefato de ponta a ponta, com um espécime de teste.
+depois de onde parou.
 
 Este é o caminho **mínimo**, não uma referência completa — cada seção linka
 para a página de detalhe correspondente, pra quando você quiser aprofundar
 em algum campo ou opção específica.
+
+!!! tip "Não precisa estar com o equipamento para começar"
+    Os passos **1 e 2** (baixar, configurar a sessão, cadastrar um espécime,
+    gerar e exportar a tabela) rodam sem equipamento nenhum e sem nenhuma
+    leitura — é a fase de **Coleta** inteira, testável em ~10 minutos, hoje,
+    na sua mesa. Só os passos **3 a 5** (a conversão) precisam de arquivos de
+    leitura de verdade.
 
 ## 1. Baixar e abrir
 
@@ -15,6 +21,12 @@ em algum campo ou opção específica.
 - [ ] Extraia o `.zip` numa pasta local (ex.: `Documentos\HerbFlow\`).
 - [ ] Abra `HerbFlow.exe`. A janela abre com duas abas: **Coleta** e
       **Conversão**.
+
+!!! warning "O Windows bloqueou a abertura?"
+    É esperado: o programa ainda não tem assinatura digital. Em
+    **Mais informações → Executar assim mesmo** você segue em frente — a
+    explicação completa (e o cuidado que vale ter) está em
+    [Baixe o pacote](baixe-o-pacote.md#o-windows-vai-avisar-que-nao-conhece-este-programa).
 
 !!! info "📸 Captura de tela pendente — `guia-rapido/janela-principal.png`"
     Quando a imagem existir em `assets/images/guia-rapido/janela-principal.png`,
@@ -42,6 +54,12 @@ em algum campo ou opção específica.
 
     `![Aba Coleta com um espécime cadastrado e uma foto marcada](assets/images/guia-rapido/aba-coleta.png)`
 
+!!! success "Fim da parte que não depende de equipamento"
+    Se você chegou até aqui, **já testou a fase de Coleta inteira** — e já
+    tem um retorno útil para dar sobre ela, mesmo que pare neste ponto. O
+    que vem a seguir (a conversão) precisa de arquivos de leitura de um
+    equipamento espectral.
+
 ## 3. Prepare uma leitura de exemplo
 
 O gerador de artefato espera uma pasta `readings/` com pelo menos um arquivo
@@ -55,6 +73,13 @@ você acabou de cadastrar.
 
 Se o nome não bater, sem problema: o Passo 2 da aba Conversão (próximo passo)
 avisa isso antes de gerar qualquer coisa — é só ajustar e tentar de novo.
+
+!!! info "Não tem leituras à mão?"
+    Alguns arquivos `.csv` de uma coleta real serão oferecidos para download
+    à parte, justamente para permitir testar a conversão sem equipamento.
+    Ainda não estão disponíveis — quando estiverem, o link aparece aqui e na
+    página de [download](baixe-o-pacote.md). Até lá, a fase de Coleta
+    (passos 1 e 2) já pode ser testada e comentada por completo.
 
 ## 4. Aba Conversão — gere o artefato
 

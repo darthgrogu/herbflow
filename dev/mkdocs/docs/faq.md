@@ -3,10 +3,23 @@
 Respostas rápidas para dúvidas comuns — cada uma linka para a seção
 completa se você quiser mais detalhe.
 
+**O Windows bloqueou a abertura do `HerbFlow.exe`. É vírus?**
+: Não — é a falta de assinatura digital de código, um certificado pago que o
+  projeto ainda não usa nesta fase de teste. O Windows está dizendo que não
+  reconhece quem publicou o programa, não que encontrou algo malicioso. Siga
+  em **Mais informações → Executar assim mesmo**, e veja o cuidado que vale
+  ter em [Baixe o pacote](baixe-o-pacote.md#o-windows-vai-avisar-que-nao-conhece-este-programa).
+
 **Preciso de internet para usar o HerbFlow?**
 : Não: o app roda 100% offline depois de baixado. Só este guia é online —
   ele fica em constante atualização, então o pacote traz um atalho para a
   versão publicada em vez de uma cópia que envelheceria dentro do zip.
+
+**Posso testar sem estar com o equipamento espectral?**
+: Sim — a fase de **Coleta** inteira (sessão, espécimes, foto e marcação,
+  geração e exportação da tabela) funciona sem nenhuma leitura. Só a
+  **Conversão** precisa de arquivos do equipamento. Ver
+  [Guia rápido](guia-rapido.md).
 
 **Como faço um primeiro teste antes de coletar pra valer?**
 : Siga o [Guia rápido](guia-rapido.md) — uma sessão curta, um ou dois

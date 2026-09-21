@@ -12,6 +12,28 @@ um atalho para este guia.
 
 [⬇ Baixar herbflow-nir-collection-kit-v0.3.0.zip](https://github.com/darthgrogu/herbflow-nir-collection-kit/releases/download/v0.3.0/herbflow-nir-collection-kit-v0.3.0.zip){ .md-button .md-button--primary }
 
+## O Windows vai avisar que não conhece este programa
+
+Na primeira vez que você abrir o `HerbFlow.exe`, é normal o Windows mostrar
+uma tela azul do **Defender SmartScreen** dizendo que "protegeu o seu PC",
+aparentemente sem opção de continuar. O caminho é:
+
+**Mais informações** → **Executar assim mesmo**
+
+(O texto exato dos botões varia um pouco entre versões do Windows.)
+
+**Por que isso acontece:** o `HerbFlow.exe` não tem assinatura digital de
+código — um certificado pago que o projeto ainda não usa nesta fase de
+teste. O Windows não está dizendo que encontrou um vírus; está dizendo que
+não reconhece quem publicou o programa. Seu antivírus pode reclamar pelo
+mesmo motivo, e pode até mover o arquivo para a quarentena.
+
+!!! tip "O cuidado que vale ter"
+    Baixe o pacote **só pelo link desta página** (ou pela aba Releases do
+    repositório oficial). Se o arquivo chegou até você por outro caminho —
+    um link reencaminhado, um pendrive, um anexo inesperado — não libere no
+    SmartScreen: apague e baixe de novo aqui.
+
 ## Atualizações
 
 Este guia online é atualizado continuamente; o **aplicativo** segue sua
