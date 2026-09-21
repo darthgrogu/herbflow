@@ -237,3 +237,28 @@
    "mais páginas associadas", sem rótulo nem cor esmaecida (decisão de
    2026-07-19). A margem inferior do último item do fluxo (acima) já dá a
    separação visual entre o fluxo e essas páginas. */
+
+/* Checklists (pymdownx.tasklist + checklist-progress.js, 2026-09-21) --
+   contador de progresso injetado ANTES da lista, link de reset DEPOIS. */
+.checklist-progress {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-code-bg-color);
+  border-radius: 999px;
+  padding: 0.2rem 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.checklist-progress--done {
+  color: #fff;
+  background: var(--md-primary-fg-color);
+}
+.checklist-reset {
+  display: inline-block;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+.task-list-item {
+  margin: 0.35rem 0;
+}

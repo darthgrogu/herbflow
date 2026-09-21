@@ -1,9 +1,13 @@
 # Pasta de imagens (capturas de tela)
 
+> **Nota (2026-09-21)**: os nomes de subpasta abaixo (`planilha/`, `coleta/`,
+> `parser/`, `saida/`) ainda refletem a estrutura de nav da v0.2.x. Se/quando
+> o nav for reorganizado em torno das duas abas do app (Coleta/Conversão —
+> discussão em andamento), revisar esta lista junto.
+
 Convenção: uma subpasta por seção de topo do guia, espelhando as pastas de
-`docs/` (`planilha/`, `coleta/`, `parser/`, `saida/`) — a subpasta pode
-não existir ainda no git (pastas vazias não são versionadas), crie-a ao
-salvar a primeira imagem daquela seção.
+`docs/` — a subpasta pode não existir ainda no git (pastas vazias não são
+versionadas), crie-a ao salvar a primeira imagem daquela seção.
 
 ```
 assets/images/
@@ -14,21 +18,40 @@ assets/images/
 └── saida/
 ```
 
-Referencie com sintaxe Markdown padrão, ajustando o `../` conforme a
-profundidade da página (uma página em `docs/planilha/*.md` usa `../assets/…`;
-uma em `docs/*.md` direto usa `assets/…`, sem subir nível):
+## Imagem que já existe: referência normal
 
 ```markdown
 ![Menu iHerbSpec na aba Suplementos do Excel](../assets/images/planilha/menu_planilha_suplementos.png)
 ```
 
-**Escreva o alt text de verdade** (o texto entre `[ ]`) — é o que aparece se
-a imagem não carregar e o que um leitor de tela lê em voz alta. Descreva o
-que a captura mostra, não deixe o placeholder genérico.
+Ajuste o `../` conforme a profundidade da página (`docs/planilha/*.md` usa
+`../assets/…`; `docs/*.md` direto usa `assets/…`, sem subir nível).
+**Escreva o alt text de verdade** — é o que aparece se a imagem não carregar
+e o que um leitor de tela lê em voz alta.
 
-Se o `mkdocs serve` avisar `"the target ... is not found among documentation
-files"`, é só isso: o arquivo de imagem ainda não foi salvo nesse caminho —
-a sintaxe do link já está certa, falta o arquivo em si.
+## Imagem que AINDA NÃO existe: placeholder, não link quebrado
+
+> ⚠️ **Importante, descoberto em 2026-09-21**: um link de imagem pra um
+> arquivo que não existe faz `mkdocs build --strict` **FALHAR** (não é só um
+> aviso do `mkdocs serve` como o texto antigo desta página dizia — sob
+> `--strict` vira erro: `Aborted with N warnings in strict mode!`). Como este
+> repo usa `--strict` pra verificar cada build, **nunca** deixe um `![]()`
+> apontando pra um arquivo que ainda não existe no disco.
+
+Em vez disso, use este bloco (compila limpo, e já documenta exatamente o que
+falta e onde):
+
+```markdown
+!!! info "📸 Captura de tela pendente — `coleta/cadastro-especime.png`"
+    Quando a imagem existir em `assets/images/coleta/cadastro-especime.png`,
+    troque este bloco por:
+
+    `![Cadastro de um novo espécime na aba Coleta](../assets/images/coleta/cadastro-especime.png)`
+```
+
+Sempre inclua, no próprio bloco: o **caminho exato** do arquivo esperado e o
+**alt text já pronto** — quem for salvar o screenshot só copia a linha final
+e apaga o admonition, sem ter que inventar nome ou descrição na hora.
 
 Este `README.md` não entra na navegação do site (não está listado em `nav:`
 no `mkdocs.yml`) — existe só para documentar a convenção.

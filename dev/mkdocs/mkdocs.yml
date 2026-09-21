@@ -110,6 +110,7 @@ extra_css:
   - assets/stylesheets/extra.css
 extra_javascript:
   - assets/javascripts/nav-zones.js
+  - assets/javascripts/checklist-progress.js
 
 markdown_extensions:
   - admonition
@@ -118,6 +119,9 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - def_list # sintaxe "Termo\n: definição" -- usada no Glossário e no FAQ
+  - pymdownx.tasklist: # checklists clicáveis (Guia rápido) -- ver checklist-progress.js
+      custom_checkbox: true
+      clickable_checkbox: true
   - pymdownx.emoji: # habilita ícones Material (:material-xxx:) no nav e no conteúdo
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -140,6 +144,7 @@ nav:
   # alcançável pelo botão do header (banner) e pelo hero da Introdução -- fica
   # fora do nav (gera só um log INFO, não erro sob --strict).
   - Introdução: index.md
+  - 🚀 Guia rápido: guia-rapido.md
   - Entendendo o fluxo: entendendo-o-fluxo.md
   # Os 3 passos abaixo formam a zona "Teste o fluxo" do menu (nav-zones.js
   # detecta pelo prefixo "N. " do rótulo). Nomes orientados à AÇÃO -- o
