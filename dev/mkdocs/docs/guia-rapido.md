@@ -84,10 +84,10 @@ leituras que o seu equipamento gerou de fato.
 ## Para aprofundar
 
 - [Entendendo o fluxo](entendendo-o-fluxo.md) — o que o app faz e por quê.
-- [Dicionário de campos](planilha/dicionario-de-campos.md) — o que cada
-  campo do protocolo significa (link provisório — esta página ainda mora na
-  seção antiga do nav, ver nota abaixo).
-- [O artefato de saída](saida/index.md) — o que vem dentro da pasta gerada.
+- [Dicionário de campos](aba-coleta/dicionario-de-campos.md) — o que cada
+  campo do protocolo significa.
+- [O artefato de saída](aba-conversao/artefato-de-saida.md) — o que vem
+  dentro da pasta gerada.
 - Algo deu errado? Veja [Perguntas frequentes](faq.md) ou mande
   [feedback](feedback.md).
 
@@ -98,7 +98,4 @@ leituras que o seu equipamento gerou de fato.
     Session ID") foram escritos a partir do histórico de decisões do app, sem
     acesso à interface rodando de verdade nesta sessão — vale conferir cada
     rótulo contra o app real antes de considerar esta página pronta pra
-    publicar. O link de "Dicionário de campos" aponta pra
-    `planilha/dicionario-de-campos.md` (a página existe, só mora numa pasta
-    com nome da estrutura antiga) — mover/renomear quando a reorganização de
-    nav em torno de Coleta/Conversão acontecer.
+    publicar.

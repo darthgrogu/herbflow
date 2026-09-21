@@ -7,8 +7,8 @@ anote (ou tire print de):
 - O que apareceu na tela (mensagem de erro, comportamento inesperado).
 - Se possível, o arquivo de relatório que o gerador produz
   (`RELATORIO.html` ou `RELATORIO_REJEICAO.md`, dentro da pasta de saída —
-  ver [O artefato de saída](saida/index.md)) — ele já traz boa
-  parte do diagnóstico.
+  ver [O artefato de saída](aba-conversao/artefato-de-saida.md)) — ele já
+  traz boa parte do diagnóstico.
 
 Mande para quem te enviou este pacote, ou abra uma
 [Issue](https://github.com/darthgrogu/herbflow-nir-collection-kit/issues)

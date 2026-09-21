@@ -1,23 +1,29 @@
 # Dicionário de campos
 
-Esta página lista todos os campos da planilha de metadados, com a mesma
-descrição usada pela planilha em si — o menu **Comentários dos Campos**
-(ver [Usando o menu iHerbSpec](usando-o-menu.md)) aplica exatamente estes
-textos como Nota do Excel em cada cabeçalho de coluna, em três idiomas
-(Português, Español, English). Aqui só a versão em português está reunida
-num só lugar, junto com o protocolo de origem de cada campo.
+Esta página lista todos os campos que aparecem na tabela da aba Coleta, com
+descrição, tipo, obrigatoriedade e protocolo de origem.
 
-!!! info "Base do protocolo"
-    A planilha segue o **iHerbSpec Protocol v1.2.1**. A maioria dos campos
-    vem diretamente dele; alguns poucos são campos próprios do HerbFlow/INPA,
-    sinalizados na coluna **Protocolo** abaixo.
+!!! info "Hoje: um protocolo fixo. Amanhã: multi-protocolo"
+    A estrutura de campos do HerbFlow está montada, nesta versão, sobre a
+    lógica do **iHerbSpec** — um protocolo de terceiros, usado aqui como
+    referência inicial. O objetivo de longo prazo do projeto sempre foi
+    **multi-protocolo**: permitir personalizar campos (criar, mapear,
+    renomear) e instalar/atualizar outros protocolos além do iHerbSpec.
+
+    **Isto ainda não existe nesta versão.** Não há, hoje, uma tela de
+    mapeamento flexível de campos. O caminho até lá passa por esta mesma
+    página ganhar, no futuro, uma interface para: ver quais protocolos
+    padrão vêm instalados (iHerbSpec v1.2.1, por exemplo), editar/adicionar
+    campos personalizados, salvar novos protocolos, e mapear cada campo
+    (nome exibido ao usuário ↔ nome padrão do protocolo, tipo, valores
+    possíveis, etc.). Por ora, o que você vê abaixo é o conjunto de campos
+    **fixo** desta versão.
 
 ## Campos preenchidos por leitura
 
 Estes campos variam linha a linha, conforme o espécime/tecido/classe de
 alvo de cada leitura — a maioria é preenchida automaticamente pelo motor de
-expansão de lote (**Criar Tabela por LOTE**), a partir do que você configura
-em **Gerenciar Espécimes**.
+geração de lote, a partir do que você configura no cadastro de espécimes.
 
 | Campo | Protocolo | Obrigatório | Tipo | Descrição |
 |---|---|---|---|---|
@@ -50,14 +56,15 @@ em **Gerenciar Espécimes**.
 | `percentBackgroundInMeasurement` | iHerbSpec v1.2.1 | Opcional | INTEGER | Estimativa numérica da porcentagem da área de medição correspondente ao material de fundo. |
 | `measurementFlags` | iHerbSpec v1.2.1 | Opcional | ENUM | Descritores categóricos padronizados da condição do tecido (Tabela 4.6); múltiplos valores separados por uma barra vertical (`|`). |
 | `comment` | iHerbSpec v1.2.1 | Opcional | TEXT | Texto livre para quaisquer notas adicionais relevantes à medição. |
+| `markerX` / `markerY` | :material-flag-variant-outline: **HerbFlow (INPA)** | Opcional | INTEGER | Coordenada, em pixel, do ponto marcado na foto do espécime — ver [Foto e marcação do ponto de leitura](foto-e-marcacao.md). Vazio para leituras de referência ou espécimes sem foto anexada. |
 
 ## Campos preenchidos automaticamente (sessão + geração de nome)
 
-Estes campos não variam por linha — 14 deles vêm de um valor único,
-definido uma vez em **Configurar Sessão/Instrumento** e copiado
-automaticamente para todas as linhas. A exceção é `filename_prefix`
-(marcada abaixo): esse é **calculado por linha**, não copiado da
-configuração — ver nota ao final da tabela.
+Estes campos não variam por linha — vêm de um valor único, definido uma vez
+na configuração de sessão/instrumento e copiado automaticamente para todas
+as linhas. A exceção é `filename_prefix` (marcada abaixo): esse é
+**calculado por linha**, não copiado da configuração — ver nota ao final da
+tabela.
 
 | Campo | Protocolo | Obrigatório | Tipo | Descrição |
 |---|---|---|---|---|
@@ -75,37 +82,41 @@ configuração — ver nota ao final da tabela.
 | `lensFieldOfView` | iHerbSpec v1.2.1 | Opcional | NUMERIC | Ângulo (graus) do campo de visão do sensor. |
 | `angleLightToSensor` | iHerbSpec v1.2.1 | Opcional | NUMERIC | Ângulo (graus) da fonte de luz em relação ao sensor. |
 | `measurementAreaDiameter` | iHerbSpec v1.2.1 | Opcional | NUMERIC | Diâmetro (mm) da área do tecido iluminado. |
-| `filename_prefix` :material-star-four-points-outline: | :material-flag-variant-outline: **HerbFlow (INPA)** | Obrigatório | TEXT | Prefixo **interno** que cria o vínculo (busca reversa) entre a linha de metadados e os arquivos físicos gerados pelo equipamento. **Não** é o nome de arquivo final do protocolo iHerbSpec — esse é construído depois, na saída do gerador de artefato (ver [Correspondência entre planilha e leituras](../coleta/correspondencia-arquivos.md)). |
+| `filename_prefix` :material-star-four-points-outline: | :material-flag-variant-outline: **HerbFlow (INPA)** | Obrigatório | TEXT | Prefixo **interno** que cria o vínculo (busca reversa) entre a linha de metadados e os arquivos físicos gerados pelo equipamento. **Não** é o nome de arquivo final do protocolo iHerbSpec — esse é construído depois, na saída da aba Conversão (ver [Preparando as leituras do equipamento](../aba-conversao/preparando-leituras.md)). |
 
 !!! note ":material-star-four-points-outline: `filename_prefix` é calculado, não copiado"
-    Diferente dos outros 14 campos desta tabela, `filename_prefix` é
+    Diferente dos outros campos desta tabela, `filename_prefix` é
     recalculado **a cada linha**, a partir do espécime/classe/índice daquela
     leitura específica — nunca é um valor fixo copiado da tela de
-    Configuração.
+    configuração.
 
 ## O que é campo do protocolo e o que é próprio do HerbFlow
 
-- **iHerbSpec v1.2.1** — vem do protocolo oficial, extraído diretamente da
-  planilha de referência usada pelos testers do projeto.
+- **iHerbSpec v1.2.1** — vem do protocolo de referência atual, extraído
+  diretamente da planilha oficial usada pelos testers do projeto.
 - **HerbFlow (INPA)** — campo que este projeto adicionou por necessidade
   prática, sem existir (ainda) no protocolo oficial: `filename_prefix`
-  (chave de busca interna), `instrumentName` (rótulo do instrumento) e
-  `isMounted` (se a exsicata já está montada).
+  (chave de busca interna), `instrumentName` (rótulo do instrumento),
+  `isMounted` (se a exsicata já está montada) e `markerX`/`markerY` (ponto
+  marcado na foto).
 - **`specimenIdClass`** é um caso intermediário: nasceu de feedback de campo e
   reflete um qualificador que o próprio protocolo está considerando — o nome
   ainda pode mudar numa revisão futura do iHerbSpec.
 
 ## Novidades recentes
 
-Registro rápido do que mudou desde a primeira versão do template, para quem
-já usou a planilha antes:
+Registro rápido do que mudou, para quem já usou uma versão anterior do kit:
 
+- **A partir da v0.3, não existe mais planilha Excel separada** — todos os
+  campos abaixo são preenchidos direto na aba Coleta do `HerbFlow.exe`.
+- **`markerX`/`markerY`** são campos novos, do recurso de foto + marcação do
+  ponto de leitura (v0.3).
 - **`isMounted`** e o código de tecido **`TG` (Twig/Galho)** são campos
-  novos, adicionados a partir de feedback de coleta real.
+  adicionados a partir de feedback de coleta real, ainda na era da
+  planilha.
 - **`specimenIdClass`** é o nome atual do campo que já foi chamado de
   `specimenIdType` e, depois, `specimenIdDescription` — mesmo significado, só
-  o rótulo mudou. Ele agora é **obrigatório** nas leituras de tecido e de
-  papel; só as leituras de referência (branco/preto) são isentas. Planilhas
-  antigas, sem essa coluna, são recusadas pelo gerador de artefato.
+  o rótulo mudou. Ele é **obrigatório** nas leituras de tecido e de papel;
+  só as leituras de referência (branco/preto) são isentas.
 - **`referenceSerialNumber`** (serial do padrão de referência calibrado) foi
-  removido temporariamente do template — não é um campo esperado no momento.
+  removido temporariamente — não é um campo esperado no momento.

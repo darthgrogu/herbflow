@@ -134,91 +134,48 @@
 }
 
 /* -------------------------------------------------------------------------
-   3. Zonas do menu lateral -- rótulo + destaque inseridos por nav-zones.js
-      (topo: entrada · fluxo: 1-4 seguidos na ordem · resto: páginas soltas)
+   3. Seções do menu lateral -- destaque inserido por nav-zones.js
+      (topo: entrada · Aba Coleta / Aba Conversão: destacadas · resto: páginas
+      de referência soltas, sem destaque)
    ------------------------------------------------------------------------- */
 
-/* Cabeçalho da zona do fluxo: chip colorido, fundido ao primeiro passo
-   (cantos de baixo retos -- o passo 1 continua o mesmo "card"). Revisão de
-   2026-07-21: voltamos pro card único (o mantenedor preferiu -- comunica
-   melhor "é um fluxo só" do que blocos soltos), mas com padding generoso
-   DENTRO de cada link (não na largura da <li>, que também empurraria os
-   filhos) para não repetir o efeito compactado/desalinhado da primeira
-   versão colada. */
-.md-nav__item.nav-zonelabel {
-  margin: 0.9rem 0 0;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.55rem 0.55rem 0 0;
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-  font-size: 0.64rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  pointer-events: none;
-}
-.md-nav__item.nav-zonelabel::before {
-  content: "▸";
-  display: inline-block;
-  margin-right: 0.3rem;
-}
-.md-nav__item.nav-zonelabel .nav-zonelabel__hint {
-  display: block;
-  margin-top: 0.15rem;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 0.6rem;
-  opacity: 0.9;
-}
-
-/* Os 4 passos formam UM card contínuo com o rótulo acima: mesmo fundo, borda
-   lateral fina compartilhada, uma linha fina separando cada passo do
-   seguinte (divisor, não um vão) e só o último fecha o card embaixo. Cor de
-   trilho à esquerda distinta por passo -- ver .nav-flow-1..4. */
+/* Duas seções de referência do menu, uma por aba do app (Aba Coleta / Aba
+   Conversão) -- ver nav-zones.js §11 (2026-09-21). Cada uma é um bloco
+   INDEPENDENTE (borda completa, cantos arredondados, margem própria) -- não
+   é mais um "fluxo" de passos sequenciais fundidos num card só (esse
+   desenho, de quando eram 3-4 passos numerados, foi retirado; histórico em
+   §8.8/§8.9 se precisar recuperar o raciocínio). Sem rótulo de zona acima:
+   o próprio nome do item ("Aba Coleta") já diz do que se trata. */
 .md-nav__item.nav-flow {
   background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
   border-left: 3px solid var(--md-primary-fg-color);
-  border-right: 1px solid var(--md-default-fg-color--lightest);
-  margin: 0;
-}
-.md-nav__item.nav-flow + .md-nav__item.nav-flow {
-  border-top: 1px solid var(--md-default-fg-color--lightest);
-}
-.md-nav__item.nav-flow.nav-flow--last {
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
-  border-bottom-left-radius: 0.55rem;
-  border-bottom-right-radius: 0.55rem;
-  margin-bottom: 0.7rem; /* respiro antes do bloco de páginas soltas, fora do card */
+  border-radius: 0.55rem;
+  margin: 0.5rem 0;
 }
 
-/* Espaçamento/alinhamento de verdade fica no LINK/LABEL de cada passo, não
-   na <li> -- assim as páginas-filhas (indentadas mais à direita) não herdam
-   esse padding extra. `padding-left: 0.72rem` alinha o texto com o mesmo
-   ponto de partida do rótulo "O FLUXO" acima (que não tem borda esquerda,
-   só padding) -- 0.72rem aqui + 3px de borda ≈ 0.75rem do rótulo. */
+/* Espaçamento/alinhamento de verdade fica no LINK/LABEL, não na <li> --
+   assim as páginas-filhas (indentadas mais à direita) não herdam esse
+   padding extra. */
 .md-nav__item.nav-flow > .md-nav__link {
   align-items: center;
   margin-top: 0; /* remove o margin-top padrão do Material, que criava respiro desigual */
   padding: 0.7rem 0.75rem 0.7rem 0.72rem;
 }
-/* Quando o passo está expandido, o padding de baixo do próprio passo fica
-   menor (revisão de 2026-07-21: o mantenedor achou a margem entre "1.
-   Planilha" e seus subitens grande demais) -- só nesse estado, pra manter a
-   linha confortável de clicar quando colapsada. */
+/* Quando a seção está expandida, o padding de baixo fica menor -- só nesse
+   estado, pra manter a linha confortável de clicar quando colapsada. */
 .md-nav__item.nav-flow > input.md-nav__toggle:checked ~ .md-nav__link {
   padding-bottom: 0.45rem;
 }
 
-/* Cor por passo (decisão de 2026-07-19) -- tons naturais distintos, cada um
-   ainda dentro da mesma família "floresta" do tema, sem destoar. */
-.md-nav__item.nav-flow.nav-flow-1 { border-left-color: #2f5233; } /* 1. Planilha -- verde floresta (== primary) */
-.md-nav__item.nav-flow.nav-flow-2 { border-left-color: #a9762f; } /* 2. Coleta -- âmbar/terra */
-.md-nav__item.nav-flow.nav-flow-3 { border-left-color: #1f6f78; } /* 3. Conversão (Parser) -- teal */
-.md-nav__item.nav-flow.nav-flow-4 { border-left-color: #8b5a2b; } /* 4. Artefato de saída -- terracota */
+/* Cor por seção -- tons naturais distintos, dentro da mesma família
+   "floresta" do tema. Reaproveita os hex já usados quando "Aba Coleta"/
+   "Aba Conversão" eram passos numerados separados. */
+.md-nav__item.nav-flow.nav-flow-1 { border-left-color: #2f5233; } /* Aba Coleta -- verde floresta (== primary) */
+.md-nav__item.nav-flow.nav-flow-2 { border-left-color: #1f6f78; } /* Aba Conversão -- teal */
 
 /* Páginas-filhas expandidas (revisão de 2026-07-21, pedido do mantenedor: as
-   páginas ficavam quase flush com o texto do passo pai, sem indentação
+   páginas ficavam quase flush com o texto da seção pai, sem indentação
    visível de hierarquia). Recuo claro à esquerda + padding vertical próprio
    -- sem bullets (removidos, NÃO reinserir), a indentação já basta. */
 .md-nav__item.nav-flow > .md-nav > .md-nav__list {
@@ -231,12 +188,12 @@
   padding: 0.28rem 0.75rem 0.28rem 0; /* espaçamento entre páginas-filhas mais enxuto (revisão de 2026-07-21) */
 }
 
-/* As páginas depois do fluxo (FAQ, Glossário, etc.) NÃO recebem tratamento
-   especial de propósito -- ficam com a cor normal, iguais às páginas de topo.
-   O único destaque visual do menu é a própria zona do fluxo; o resto é
-   "mais páginas associadas", sem rótulo nem cor esmaecida (decisão de
-   2026-07-19). A margem inferior do último item do fluxo (acima) já dá a
-   separação visual entre o fluxo e essas páginas. */
+/* As páginas depois das duas Abas (FAQ, Glossário, etc.) NÃO recebem
+   tratamento especial de propósito -- ficam com a cor normal, iguais às
+   páginas de topo. O único destaque visual do menu são as duas seções por
+   aba; o resto é "mais páginas associadas", sem rótulo nem cor esmaecida
+   (decisão de 2026-07-19, mantida). A margem própria de cada bloco (acima)
+   já dá a separação visual entre elas e essas páginas. */
 
 /* Checklists (pymdownx.tasklist + checklist-progress.js, 2026-09-21) --
    contador de progresso injetado ANTES da lista, link de reset DEPOIS. */

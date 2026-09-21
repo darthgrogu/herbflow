@@ -1,12 +1,13 @@
-# Rodando o gerador de artefato
+# Rodando o gerador
 
-Abra `HerbFlow.exe`. A janela tem 3 passos sequenciais:
+Na aba **Conversão** do `HerbFlow.exe`, siga os 3 passos sequenciais:
 
-1. **PASSO 1. Planilha de metadados** — escolha o arquivo da planilha
-   preenchida (`.xlsx`/`.xlsm`/`.xls`/`.csv`). O programa confirma se todas as
-   linhas estão preenchidas corretamente antes de avançar.
+1. **PASSO 1. Tabela de metadados** — escolha o arquivo exportado pela aba
+   Coleta (`.xlsx`/`.csv`), ou uma planilha no formato antigo
+   (`.xlsm`/`.xls`), se for o caso. O programa confirma se todas as linhas
+   estão preenchidas corretamente antes de avançar.
 2. **PASSO 2. Pasta de arquivos** — normalmente detectada automaticamente
-   (uma pasta `readings/` ao lado da planilha, buscando também em
+   (uma pasta `readings/` ao lado da tabela, buscando também em
    subpastas), mas pode ser escolhida manualmente a qualquer momento. Mostra,
    linha por linha, se cada leitura foi encontrada corretamente.
 3. **PASSO 3. Geração do artefato dataset iHerbSpec** — só fica disponível
@@ -20,16 +21,18 @@ Abra `HerbFlow.exe`. A janela tem 3 passos sequenciais:
    - **Gerar também o artefato limpo (cleaned)** — checkbox marcado por
      padrão. O artefato bruto é sempre gerado; desmarcar esta opção pula o
      processamento de limpeza/unificação das leituras (mais rápido, mas sem
-     a pasta `cleaned/` nem os gráficos do relatório — ver
-     [O artefato de saída](../saida/index.md)).
+     a pasta `cleaned/` nem os gráficos do relatório — ver [O artefato de
+     saída](artefato-de-saida.md)).
    - **Equipamento** — combobox para sobrepor manualmente a detecção
-     automática, útil se o campo `instrumentModel` da planilha não for
-     reconhecido (ver [Correspondência entre planilha e leituras](../coleta/correspondencia-arquivos.md)).
+     automática, útil se o campo `instrumentModel` da tabela não for
+     reconhecido (ver [Preparando as leituras do
+     equipamento](preparando-leituras.md)).
 
-Um console lateral acompanha o processamento em tempo real, e pode ser
-ocultado/mostrado a qualquer momento.
+Um console acompanha o processamento em tempo real, e pode ser
+ocultado/mostrado a qualquer momento — o mesmo console é compartilhado com
+a aba Coleta.
 
 Se o lote tiver algum problema que impeça a geração (linha inválida, arquivo
 faltando, arquivo não reconhecido), **nenhuma pasta de artefato é criada** —
 em vez disso, um relatório de rejeição explica exatamente o que precisa ser
-corrigido (ver [Relatório de rejeição](../saida/relatorio-rejeicao.md)).
+corrigido (ver [O artefato de saída](artefato-de-saida.md#relatorio-de-rejeicao-relatorio_rejeicaomd)).

@@ -130,10 +130,9 @@ markdown_extensions:
 
 nav:
   # Sem ícones aqui de propósito: ícone no rótulo do nav exigiria o plugin
-  # "typeset" do mkdocs-material, que troca o rótulo pelo H1 real da página
-  # -- brigaria com a numeração curta ("1. Planilha" viraria o título cheio
-  # da página). Ícones continuam disponíveis no CONTEÚDO (ex.: os cartões da
-  # homepage já usam, ver docs/index.md) via pymdownx.emoji, só não no nav.
+  # "typeset" do mkdocs-material, que troca o rótulo pelo H1 real da página.
+  # Ícones continuam disponíveis no CONTEÚDO (ex.: os cartões da homepage já
+  # usam, ver docs/index.md) via pymdownx.emoji, só não no nav.
   #
   # Este nav é a ÚNICA fonte de verdade -- mkdocs.release.yml não redeclara mais
   # a lista, só a herda via INHERIT (revisão de 2026-07-23, ver CLAUDE.md §8.17).
@@ -143,36 +142,33 @@ nav:
   # recorrente demais. A página `baixe-o-pacote.md` continua existindo e é
   # alcançável pelo botão do header (banner) e pelo hero da Introdução -- fica
   # fora do nav (gera só um log INFO, não erro sob --strict).
+  #
+  # Reestruturado em 2026-09-21 (ver CLAUDE.md §11): a zona "Teste o fluxo"
+  # (3 passos numerados, simulando um pipeline entre duas ferramentas) saiu
+  # -- esse passo a passo agora vive só no Guia rápido, em formato de
+  # checklist. O que sobra aqui são DUAS seções de referência, uma por aba
+  # do app (Coleta / Conversão) -- não mais uma sequência "step 1, step 2,
+  # step 3", já que documentação de referência não tem ordem obrigatória de
+  # leitura. nav-zones.js detecta essas duas pelo rótulo exato ("Aba Coleta"/
+  # "Aba Conversão"), não mais por prefixo numérico.
   - Introdução: index.md
   - 🚀 Guia rápido: guia-rapido.md
   - Entendendo o fluxo: entendendo-o-fluxo.md
-  # Os 3 passos abaixo formam a zona "Teste o fluxo" do menu (nav-zones.js
-  # detecta pelo prefixo "N. " do rótulo). Nomes orientados à AÇÃO -- o
-  # testador tem que sentir que está seguindo um passo a passo, não lendo
-  # uma lista de ferramentas (decisão de 2026-08-04, ver CLAUDE.md §8.22).
-  - 1. Preparando a planilha:
-      # Sem rótulo explícito na visão geral de propósito (revisão de
+  - Aba Coleta:
+      # Sem rótulo explícito no primeiro item de propósito (revisão de
       # 2026-07-23, ver CLAUDE.md §8.18): item sem "Label:" faz o MkDocs usar
-      # o H1 da própria página como título -- cada uma tem um H1 distinto,
-      # evitando que os botões Anterior/Próxima do rodapé (que usam esse
-      # título, não o rótulo do nav) mostrem "Visão geral" repetido.
-      - planilha/index.md
-      - Requisitos e desbloqueio: planilha/requisitos-desbloqueio.md
-      - Usando o menu: planilha/usando-o-menu.md
-      - Preparando a pasta de leituras: planilha/pasta-de-leituras.md
-      - Dicionário de campos: planilha/dicionario-de-campos.md
-  - 2. Fazendo a coleta:
-      - coleta/index.md
-      - Correspondência planilha ↔ leituras: coleta/correspondencia-arquivos.md
-      - "Coleta real: iHerbSpec + InnoSpectra + INPA": coleta/exemplo-inpa.md
-  # O artefato de saída virou subitem deste passo (antes era o passo 4):
-  # gerar o artefato É o que o parser faz, não uma etapa à parte.
-  - 3. Gerando o artefato:
-      - parser/index.md
-      - Rodando o gerador: parser/passo-a-passo.md
-      - O artefato de saída: saida/index.md
-      - "Relatório de sucesso (RELATORIO.html)": saida/relatorio-sucesso.md
-      - Relatório de rejeição: saida/relatorio-rejeicao.md
+      # o H1 da própria página como título -- evita que os botões
+      # Anterior/Próxima do rodapé mostrem "Visão geral" sem contexto.
+      - aba-coleta/index.md
+      - Sessão e cadastro de espécimes: aba-coleta/sessao-e-especimes.md
+      - Grid e geração do lote: aba-coleta/grid-e-lote.md
+      - Foto e marcação do ponto de leitura: aba-coleta/foto-e-marcacao.md
+      - Dicionário de campos: aba-coleta/dicionario-de-campos.md
+  - Aba Conversão:
+      - aba-conversao/index.md
+      - Preparando as leituras do equipamento: aba-conversao/preparando-leituras.md
+      - Rodando o gerador: aba-conversao/rodando-o-gerador.md
+      - O artefato de saída: aba-conversao/artefato-de-saida.md
   - Perguntas frequentes: faq.md
   - Glossário: glossario.md
   - Feedback: feedback.md

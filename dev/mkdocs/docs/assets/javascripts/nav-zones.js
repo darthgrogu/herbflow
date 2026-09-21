@@ -1,63 +1,30 @@
 /* =========================================================================
-   nav-zones.js — divide o menu lateral em zonas visuais (ver CLAUDE.md §8.5/§8.8)
-   - Topo:  páginas de entrada (Introdução, Entendendo o fluxo)
-   - Fluxo: os passos numerados "N. ..." (1. Preparando a planilha ...
-            3. Gerando o artefato), cada um com sua própria cor
-            (nav-flow-1..N) e um rótulo de zona
-   - Resto: páginas soltas depois do fluxo (FAQ, Glossário, ...), sem destaque
+   nav-zones.js — colore as duas seções de referência do menu lateral, uma
+   por aba do app (ver CLAUDE.md §11):
+   - Aba Coleta   (verde-floresta, nav-flow-1)
+   - Aba Conversão (teal, nav-flow-2)
 
-   As zonas são detectadas pelo RÓTULO do item (os passos do fluxo começam com
-   "N. "), não por posição fixa — então reordenar o nav em mkdocs.yml continua
-   funcionando, desde que os passos do fluxo mantenham o prefixo numérico.
+   Reescrito em 2026-09-21: até então detectava um "fluxo" de passos
+   numerados ("1. Preparando a planilha" etc., ver histórico em §8.5/§8.8),
+   com rótulo de zona "Teste o fluxo" e abertura automática na primeira
+   visita (fazia sentido para um passo a passo sequencial). Essa zona
+   numerada saiu do nav -- o passo a passo agora vive só no Guia rápido, em
+   formato de checklist. O que sobra são duas seções de REFERÊNCIA (sem
+   ordem obrigatória entre si), por isso: detecção por rótulo EXATO ("Aba
+   Coleta"/"Aba Conversão", não mais prefixo numérico), sem rótulo de zona
+   acima delas (o próprio nome do item já diz do que se trata) e sem abrir
+   sozinho na primeira visita (não é mais um passo a passo a seguir em
+   ordem, é referência a consultar sob demanda).
 
-   Também força a zona do fluxo a abrir sozinha na PRIMEIRA visita (localStorage
-   -- nunca de novo depois disso), sem usar navigation.expand (que reabria tudo
-   a cada navegação, inclusive o que o usuário tinha fechado de propósito).
-
-   Idempotente: pode rodar várias vezes sem duplicar rótulos. Puro DOM +
+   Idempotente: pode rodar várias vezes sem duplicar classes. Puro DOM +
    classes CSS (estilos em assets/stylesheets/extra.css) — funciona offline.
    ========================================================================= */
 (function () {
-  var FIRST_VISIT_KEY = "herbflow-guide:flow-nav-opened";
+  var SECTION_LABELS = ["Aba Coleta", "Aba Conversão"];
 
   function labelText(item) {
     var node = item.querySelector(":scope > .md-nav__link, :scope > label");
     return node ? node.textContent.trim() : "";
-  }
-
-  function makeZoneLabel(title, hint) {
-    var li = document.createElement("li");
-    li.className = "md-nav__item nav-zonelabel";
-    li.setAttribute("role", "presentation");
-    li.textContent = title;
-    if (hint) {
-      var span = document.createElement("span");
-      span.className = "nav-zonelabel__hint";
-      span.textContent = hint;
-      li.appendChild(span);
-    }
-    return li;
-  }
-
-  function openOnFirstVisit(flowItems) {
-    var alreadyVisited;
-    try {
-      alreadyVisited = window.localStorage.getItem(FIRST_VISIT_KEY);
-    } catch (e) {
-      return; // localStorage indisponível (ex.: navegação privada restrita) -- não força nada
-    }
-    if (alreadyVisited) return;
-
-    flowItems.forEach(function (el) {
-      var toggle = el.querySelector(":scope > input.md-nav__toggle");
-      if (toggle) toggle.checked = true;
-    });
-
-    try {
-      window.localStorage.setItem(FIRST_VISIT_KEY, "1");
-    } catch (e) {
-      /* silencioso -- pior caso, abre de novo na próxima visita */
-    }
   }
 
   function decorate() {
@@ -65,50 +32,21 @@
       ".md-sidebar--primary .md-nav--primary > .md-nav__list"
     );
     lists.forEach(function (list) {
-      // Limpa marcações de uma execução anterior (idempotência).
-      list.querySelectorAll(":scope > .nav-zonelabel").forEach(function (n) {
-        n.remove();
-      });
-
       var items = Array.prototype.slice.call(list.children).filter(function (el) {
-        return (
-          el.classList &&
-          el.classList.contains("md-nav__item") &&
-          !el.classList.contains("nav-zonelabel")
-        );
+        return el.classList && el.classList.contains("md-nav__item");
       });
+
       items.forEach(function (el) {
-        el.classList.remove(
-          "nav-flow",
-          "nav-flow--first",
-          "nav-flow--last",
-          "nav-flow-1",
-          "nav-flow-2",
-          "nav-flow-3",
-          "nav-flow-4"
-        );
+        // Idempotência: limpa classes de uma execução anterior antes de
+        // reaplicar.
+        el.classList.remove("nav-flow", "nav-flow-1", "nav-flow-2");
       });
 
-      var flow = items.filter(function (el) {
-        return /^\d+\.\s/.test(labelText(el));
+      items.forEach(function (el) {
+        var idx = SECTION_LABELS.indexOf(labelText(el));
+        if (idx === -1) return;
+        el.classList.add("nav-flow", "nav-flow-" + (idx + 1));
       });
-      if (!flow.length) return;
-
-      flow.forEach(function (el, i) {
-        el.classList.add("nav-flow", "nav-flow-" + (i + 1));
-        if (i === 0) el.classList.add("nav-flow--first");
-        if (i === flow.length - 1) el.classList.add("nav-flow--last");
-      });
-
-      // Só o FLUXO ganha rótulo/destaque. As páginas depois dele (FAQ,
-      // Glossário, etc.) ficam como "mais páginas associadas", sem rótulo
-      // nem cor esmaecida (decisão de 2026-07-19) -- ver extra.css.
-      list.insertBefore(
-        makeZoneLabel("Teste o fluxo", "siga o passo a passo"),
-        flow[0]
-      );
-
-      openOnFirstVisit(flow);
     });
   }
 

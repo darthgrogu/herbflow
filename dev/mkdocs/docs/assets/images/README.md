@@ -1,9 +1,8 @@
 # Pasta de imagens (capturas de tela)
 
-> **Nota (2026-09-21)**: os nomes de subpasta abaixo (`planilha/`, `coleta/`,
-> `parser/`, `saida/`) ainda refletem a estrutura de nav da v0.2.x. Se/quando
-> o nav for reorganizado em torno das duas abas do app (Coleta/Conversão —
-> discussão em andamento), revisar esta lista junto.
+> **Nota (2026-09-21)**: reorganizado junto com o nav em torno das duas abas
+> do app (ver `CLAUDE.md` §11). As pastas `planilha/`/`coleta/`/`parser/`/
+> `saida/` da v0.2.x não existem mais.
 
 Convenção: uma subpasta por seção de topo do guia, espelhando as pastas de
 `docs/` — a subpasta pode não existir ainda no git (pastas vazias não são
@@ -11,20 +10,18 @@ versionadas), crie-a ao salvar a primeira imagem daquela seção.
 
 ```
 assets/images/
-├── planilha/
-│   └── menu_planilha_suplementos.png
-├── coleta/
-├── parser/
-└── saida/
+├── guia-rapido/
+├── aba-coleta/
+└── aba-conversao/
 ```
 
 ## Imagem que já existe: referência normal
 
 ```markdown
-![Menu iHerbSpec na aba Suplementos do Excel](../assets/images/planilha/menu_planilha_suplementos.png)
+![Aba Coleta com um espécime cadastrado](../assets/images/aba-coleta/cadastro-especime.png)
 ```
 
-Ajuste o `../` conforme a profundidade da página (`docs/planilha/*.md` usa
+Ajuste o `../` conforme a profundidade da página (`docs/aba-coleta/*.md` usa
 `../assets/…`; `docs/*.md` direto usa `assets/…`, sem subir nível).
 **Escreva o alt text de verdade** — é o que aparece se a imagem não carregar
 e o que um leitor de tela lê em voz alta.
