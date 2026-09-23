@@ -243,7 +243,18 @@ body {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  margin-top: -0.6rem; /* cancela o .md-main__inner margin-top -- cola no cabeçalho */
+  /* Cola no cabeçalho, cancelando toda a folga acumulada antes do hero:
+     margin-top do .md-main__inner (0.6rem) + padding-top do
+     .md-content__inner (0.6rem) + uma sobra de 0.4rem não totalmente
+     identificada (possivelmente colapso de margem específico do Material
+     nessa combinação de elementos). Valor de -1.6rem calibrado por MEDIÇÃO
+     real (`getBoundingClientRect`), não calculado teoricamente -- as duas
+     primeiras parcelas somariam só -1.2rem, que ainda deixava 8px de vão.
+     Confirmado sem vão em mobile (412px) e desktop (`gap === 0` nos dois,
+     2026-09-23). Se o tema mudar essas margens/paddings padrão numa
+     atualização futura, recalibrar medindo de novo -- não só ajustar o
+     número no escuro. */
+  margin-top: -1.6rem;
   margin-bottom: 2.2rem;
   padding: 3.4rem 1.5rem 3.1rem;
   overflow: hidden;
@@ -335,11 +346,23 @@ body {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+  margin-top: 0; /* teste: zerar pra isolar se sobra de margem colapsa apesar do absolute */
   z-index: 2;
   color: rgba(255, 255, 255, 0.75);
 }
 .md-content__inner:has(> .hero-banner) > .md-content__button:hover {
   color: #fff;
+}
+
+/* Rótulo "Introdução" no cabeçalho, só na Introdução (2026-09-23, ver
+   CLAUDE.md §15): o H1 "HerbFlow" já aparece grande dentro do hero logo
+   abaixo -- repetir o título da página na barra do cabeçalho é redundante
+   só aqui. `body:has(.hero-banner)` é o mesmo sinal "isto é a home" já
+   usado para o botão de editar, acima -- restrito a esta página porque
+   `.hero-banner` só existe em `docs/index.md`. Nas demais páginas o título
+   continua (lá ele orienta onde você está dentro do guia). */
+body:has(.hero-banner) .md-header__topic {
+  display: none;
 }
 
 /* Vitrine de funcionalidades: 2x2 (1 coluna no celular), cada tile com área

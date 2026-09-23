@@ -18,11 +18,29 @@
   e pacote ainda estão em construção" foi trocada por algo acionável --
   qual é a versão atual do pacote (config.extra.package_version, ver
   mkdocs.yml -- atualizar lá a cada release, não aqui).
+
+  Escondido na Introdução (revisão 2026-09-23, ver CLAUDE.md §15): o hero
+  full-bleed daquela página já tem seu próprio botão de download + a linha
+  "v0.3.0 · Windows · gratuito" -- o banner ficava redundante bem em cima
+  dele. `page.file.src_uri` é o caminho-fonte da página relativo a
+  docs_dir (`"index.md"` só na Introdução) -- mesmo mecanismo em qualquer
+  override de página única do MkDocs, não é nada específico deste repo.
+
+  ATENÇÃO ao editar: `base.html` do tema só omite a `<aside class="md-
+  banner">` inteira quando `self.announce()` renderiza STRING VAZIA de
+  verdade -- não "só espaço em branco". As tags `{%- ... -%}` abaixo (com
+  hífen, controle de whitespace do Jinja) são necessárias por isso: sem
+  elas, sobrava uma quebra de linha entre o `{% if %}` falso e o
+  `{% endif %}`, e essa aside vazia ainda renderizava (com a cor de fundo
+  do banner, ver extra.css) -- uma tira de ~12px no topo da página, sem
+  conteúdo nenhum dentro. Descoberto e corrigido nesta mesma revisão.
 #}
-{% block announce %}
+{% block announce -%}
+  {%- if not page or not page.file or page.file.src_uri != "index.md" -%}
 <div class="dev-banner" role="note">
   <span class="dev-banner__tag">Em desenvolvimento</span>
   Versão atual do pacote: <strong>{{ config.extra.package_version }}</strong>
   <a class="dev-banner__cta" href="{{ 'baixe-o-pacote/' | url }}">⬇ Baixar o pacote</a>
 </div>
-{% endblock %}
+  {%- endif -%}
+{%- endblock %}
