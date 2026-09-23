@@ -31,6 +31,20 @@
   --md-typeset-a-color: #74c69d;
 }
 
+/* Rolagem suave em qualquer link de âncora do site (TOC, permalink de
+   título, o indicador de scroll do hero -- ver seção 4) -- global, não só
+   homepage, porque qualquer `#âncora` no guia se beneficia igual.
+   `prefers-reduced-motion` desliga a animação, não a navegação em si (o
+   link ainda funciona, só pula direto sem o scroll animado). */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* -------------------------------------------------------------------------
    1. Banner "em desenvolvimento" (announce bar) -- ver overrides/main.html
    ------------------------------------------------------------------------- */
@@ -235,9 +249,35 @@
    então o breakout abaixo consegue transbordar a página por alguns px --
    confirmado medindo `document.documentElement.scrollWidth` vs
    `clientWidth` no navegador (8px de sobra). Trava aqui, no body, em vez de
-   reduzir a largura da banda (que voltaria a não encostar na borda real). */
+   reduzir a largura da banda (que voltaria a não encostar na borda real).
+
+   `overflow-x: clip`, NÃO `hidden` -- bug real encontrado em 2026-09-23
+   (ver CLAUDE.md §16), com uma volta a mais do que parecia na hora: a
+   primeira tentativa foi `overflow-x: hidden` + `overflow-y: visible`
+   explícito (parecia bastar). Não bastou -- por spec CSS, sempre que um
+   eixo é `hidden`/`scroll`/`auto` e o OUTRO fica `visible` (mesmo
+   declarado assim explicitamente), o eixo `visible` é FORÇADO a computar
+   como `auto` -- não tem como escapar disso com `hidden`, em nenhum dos
+   dois eixos. Isso transforma o `body` num contêiner de rolagem próprio, o
+   que quebra silenciosamente o `position: sticky` do `.md-header` (o
+   cabeçalho parava de grudar no topo ao rolar -- só percebido testando o
+   clique do indicador de scroll do hero de verdade; `getComputedStyle`
+   sozinho não denuncia isso, porque `position: sticky` no computed style
+   continua dizendo "sticky" mesmo com o comportamento real quebrado).
+   `overflow: clip` é diferente de `hidden` bem pra esse caso: NÃO força o
+   outro eixo a virar `auto` (não estabelece um contêiner de rolagem do
+   jeito que `hidden`/`auto`/`scroll` fazem) -- só corta o conteúdo
+   visualmente. Confirmado isolando a variável ao vivo no navegador antes
+   de mexer no arquivo: com `clip`, `getComputedStyle(body).overflowY`
+   volta `"visible"` de verdade, o cabeçalho volta a ficar `sticky` de
+   verdade (testado rolando e medindo a posição real, não só lendo o
+   computed style), e o corte horizontal de 8px continua funcionando
+   igual. Suporte de navegador é moderno mas não universal -- degrada bem
+   em navegador muito antigo (a declaração é só ignorada, volta a valer o
+   overflow padrão, mesmo comportamento de antes desta correção toda). */
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .hero-banner {
   width: 100vw;
@@ -256,11 +296,32 @@ body {
      número no escuro. */
   margin-top: -1.6rem;
   margin-bottom: 2.2rem;
-  padding: 3.4rem 1.5rem 3.1rem;
+  padding: 3.4rem 1.5rem 4.4rem; /* padding-bottom maior -- sobra espaço pro indicador de scroll sem encostar no conteúdo */
   overflow: hidden;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(160deg, #16281a 0%, #2f5233 55%, #1f6f78 100%);
   text-align: center;
+  /* Hero ocupa a primeira tela inteira (pedido do mantenedor, 2026-09-23,
+     ver CLAUDE.md §16): antes a altura vinha só do conteúdo+padding, o que
+     deixava a banda pequena em monitores altos e "faltando pedaço" no
+     celular -- os dois sintomas eram o mesmo problema (altura definida
+     pelo conteúdo, não pela tela). `2.4rem` = altura MEDIDA do
+     `.md-header` (`getBoundingClientRect().height`, 48px, conferida em
+     412px e desktop -- as duas bateram) -- header fica em fluxo normal
+     ANTES do hero (não é overlay), então hero + header = 1 tela cheia só
+     se descontarmos essa altura. `100vh` primeiro como fallback pra
+     navegadores sem suporte a `svh`; `100svh` depois sobrescreve nos que
+     suportam -- evita o "pulo" clássico de altura em mobile quando a
+     barra de endereço aparece/some (svh assume a barra sempre visível, o
+     cenário mais conservador, então o hero nunca fica maior que a tela
+     visível de verdade). Se o tema mudar a altura do cabeçalho numa
+     atualização futura, remedir e ajustar aqui -- mesma disciplina do
+     `margin-top` acima. */
+  min-height: calc(100vh - 2.4rem);
+  min-height: calc(100svh - 2.4rem);
 }
 /* Rede de pontos/linhas à deriva -- SVG próprio, com a animação definida
    DENTRO do arquivo (mesma razão de sempre: um `background-image` externo
@@ -326,6 +387,36 @@ body {
   margin-top: 0.9rem;
   font-size: 0.8rem;
   color: #cfe3d6;
+}
+
+/* Indicador de scroll no rodapé do hero (2026-09-23, ver CLAUDE.md §16):
+   com o hero ocupando a tela inteira, precisa de uma pista visual de que
+   tem mais conteúdo abaixo. Só ícone (sem texto) -- pedido do mantenedor,
+   pra não competir com os dois botões de CTA, que são o que importa nessa
+   tela. Fica fora do `.hero-banner__inner` (que agora é centralizado por
+   flex) -- `position: absolute` ancorado no próprio `.hero-banner`, sempre
+   colado no rodapé independente da altura do conteúdo central. */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: inline-flex;
+  color: rgba(255, 255, 255, 0.7);
+}
+.hero-scroll-cue:hover,
+.hero-scroll-cue:focus-visible {
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll-cue svg {
+    animation: hero-scroll-bounce 1.8s ease-in-out infinite;
+  }
+}
+@keyframes hero-scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
 /* O botão "editar esta página" (content.action.edit) é um <a> FLUTUANTE
