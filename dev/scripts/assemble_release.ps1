@@ -72,19 +72,22 @@ $PackageDir  = Join-Path $ReleaseRoot $PackageName
 $ZipPath     = Join-Path $ReleaseRoot "$PackageName.zip"
 
 # --- 1. Localizar o .exe buildado -------------------------------------------
-# Nome de origem em dist/ ainda é HerbFlow_iHerbSpec_Parser.exe (desde
-# 2026-08-03 -- ver pytkinter_iherbspec_parser/CLAUDE.md §55.3). Renomeado
-# PARA "HerbFlow.exe" só na hora de empacotar (pedido do mantenedor,
-# 2026-09-18) -- o nome de origem em dist/ só vai mudar quando o mantenedor
-# ajustar scripts/build_exe.ps1 (repo de origem) pra já gerar com esse nome;
-# até lá, $PackagedExeName é a única linha que precisa mudar se o nome de
-# empacotamento for revisto de novo.
+# Desde 2026-09-26 o build do app já gera dist/HerbFlow.exe (ver
+# pytkinter_iherbspec_parser/CLAUDE.md §116). O nome antigo
+# (HerbFlow_iHerbSpec_Parser.exe, §55.3) fica só como reserva, para um
+# dist/ de build antigo. Se os dois existirem, vale o mais NOVO -- um .exe
+# velho esquecido em dist/ nunca entra no pacote por engano.
 $PackagedExeName = "HerbFlow.exe"
-$exeCandidate = Join-Path $ParserDist "HerbFlow_iHerbSpec_Parser.exe"
-if (-not (Test-Path $exeCandidate)) {
-    Write-Error "HerbFlow_iHerbSpec_Parser.exe não encontrado em $ParserDist. Rode o build do PyInstaller no repo pytkinter_iherbspec_parser primeiro (scripts/build_exe.ps1)."
+$exeCandidate = @("HerbFlow.exe", "HerbFlow_iHerbSpec_Parser.exe") |
+    ForEach-Object { Join-Path $ParserDist $_ } |
+    Where-Object { Test-Path $_ } |
+    Sort-Object { (Get-Item $_).LastWriteTime } -Descending |
+    Select-Object -First 1
+if (-not $exeCandidate) {
+    Write-Error "HerbFlow.exe não encontrado em $ParserDist. Rode o build do PyInstaller no repo pytkinter_iherbspec_parser primeiro (scripts/build_exe.ps1)."
     exit 1
 }
+Write-Host "Usando o .exe: $exeCandidate ($((Get-Item $exeCandidate).LastWriteTime))"
 
 # --- 2. Confirmar os dois datasets de exemplo -------------------------------
 foreach ($ds in $SampleDataSets) {
