@@ -2,13 +2,13 @@
 
 O **herbflow** é um aplicativo desktop único (`HerbFlow.exe`)
 para testar o fluxo de coleta de dados espectrais (NIR) de espécimes de
-herbário: uma aba **Coleta** para registrar os metadados da amostra e uma aba
-**Conversão** que junta esses metadados com as leituras do equipamento,
-produzindo um pacote de dados organizado e pronto para arquivar/compartilhar.
-A partir da v0.3, as duas etapas vivem no mesmo app — não é mais necessário
-preencher uma planilha Excel separada.
+herbário: você registra os metadados da amostra na **Coleta**, acompanha as
+leituras que o equipamento grava e, com o botão **Exportar…**, gera um pacote
+de dados organizado e pronto para arquivar/compartilhar. A partir da v0.3,
+tudo vive no mesmo app — não é mais necessário preencher uma planilha Excel
+separada.
 
-![Coleta e leituras do equipamento, mais a conversão com o protocolo iHerbSpec, resulta no artefato de saída](dev/mkdocs/docs/assets/diagrams/diagrama-equacao.svg)
+![Coleta e leituras do equipamento, mais a exportação com o protocolo iHerbSpec, resulta no artefato de saída](dev/mkdocs/docs/assets/diagrams/diagrama-equacao.svg)
 
 O herbflow não depende de um protocolo específico — nesta fase de teste
 usamos o **iHerbSpec (v1.2.1)** como protocolo de referência. Esta é uma

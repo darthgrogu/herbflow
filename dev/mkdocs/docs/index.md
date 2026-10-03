@@ -42,7 +42,7 @@ v0.3.0 · Windows · gratuito
     </div>
     <div class="feature-tile__body">
       <strong>Cadastrar espécimes</strong>
-      <p>Sessão, taxonomia e tecido — direto nos campos do protocolo, na aba Coleta.</p>
+      <p>Sessão, taxonomia e tecido — direto nos campos do protocolo, com o grid avisando o que falta.</p>
     </div>
   </div>
   <div class="feature-tile">
@@ -62,7 +62,7 @@ v0.3.0 · Windows · gratuito
     </div>
     <div class="feature-tile__body">
       <strong>Tudo em um só app</strong>
-      <p>A aba Conversão junta metadados e leituras do equipamento — sem planilha separada.</p>
+      <p>Do cadastro à exportação na mesma janela — o app confere as leituras do equipamento enquanto você coleta.</p>
     </div>
   </div>
   <div class="feature-tile">
@@ -82,14 +82,14 @@ v0.3.0 · Windows · gratuito
   quando cada um existir, troque o .shot-placeholder correspondente acima
   pela tag <img> abaixo (caminho + alt text já prontos):
 
-  aba-coleta/cadastro-especime.png
-    -> <img src="assets/images/aba-coleta/cadastro-especime.png" alt="Cadastro de um espécime na aba Coleta">
-  aba-coleta/foto-marcacao.png
-    -> <img src="assets/images/aba-coleta/foto-marcacao.png" alt="Foto de um espécime com o ponto de leitura marcado">
-  aba-conversao/tela-conversao.png
-    -> <img src="assets/images/aba-conversao/tela-conversao.png" alt="Aba Conversão com a pré-checagem OK, pronta para gerar">
-  aba-conversao/artefato-pasta.png
-    -> <img src="assets/images/aba-conversao/artefato-pasta.png" alt="Pastas do artefato de saída gerado pelo HerbFlow">
+  coleta/cadastro-especime.png
+    -> <img src="assets/images/coleta/cadastro-especime.png" alt="Cadastro de um espécime na Coleta">
+  coleta/foto-marcacao.png
+    -> <img src="assets/images/coleta/foto-marcacao.png" alt="Foto de um espécime com o ponto de leitura marcado">
+  exportar/janela-exportar.png
+    -> <img src="assets/images/exportar/janela-exportar.png" alt="Janela Exportar com a conferência automática mostrando Pronto para exportar">
+  exportar/artefato-pasta.png
+    -> <img src="assets/images/exportar/artefato-pasta.png" alt="Pastas do artefato de saída gerado pelo HerbFlow">
 -->
 
 <div class="cta-band" markdown>
@@ -104,7 +104,7 @@ O pacote roda direto no Windows, sem instalação.
 
 ## Quer entender melhor antes?
 
-- [Entendendo o fluxo](entendendo-o-fluxo.md) — o que é o HerbFlow, as duas
-  abas do app e para onde o projeto está indo.
+- [Entendendo o fluxo](entendendo-o-fluxo.md) — o que é o HerbFlow, como o
+  fluxo funciona de ponta a ponta e para onde o projeto está indo.
 - [Feedback](feedback.md) — encontrou um problema ou tem uma sugestão?
   Qualquer retorno seu é valioso para aprimorar a ferramenta.

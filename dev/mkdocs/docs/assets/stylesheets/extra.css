@@ -154,17 +154,17 @@ html {
 
 /* -------------------------------------------------------------------------
    3. Seções do menu lateral -- destaque inserido por nav-zones.js
-      (topo: entrada · Aba Coleta / Aba Conversão: destacadas · resto: páginas
+      (topo: entrada · Coleta / Exportar: destacadas · resto: páginas
       de referência soltas, sem destaque)
    ------------------------------------------------------------------------- */
 
-/* Duas seções de referência do menu, uma por aba do app (Aba Coleta / Aba
-   Conversão) -- ver nav-zones.js §11 (2026-09-21). Cada uma é um bloco
+/* Duas seções de referência do menu, uma por parte do guia (Coleta /
+   Exportar) -- ver nav-zones.js §11 (2026-09-21, rótulos de 2026-10-03). Cada uma é um bloco
    INDEPENDENTE (borda completa, cantos arredondados, margem própria) -- não
    é mais um "fluxo" de passos sequenciais fundidos num card só (esse
    desenho, de quando eram 3-4 passos numerados, foi retirado; histórico em
    §8.8/§8.9 se precisar recuperar o raciocínio). Sem rótulo de zona acima:
-   o próprio nome do item ("Aba Coleta") já diz do que se trata. */
+   o próprio nome do item ("Coleta") já diz do que se trata. */
 .md-nav__item.nav-flow {
   background: var(--md-code-bg-color);
   border: 1px solid var(--md-default-fg-color--lightest);
@@ -188,10 +188,10 @@ html {
 }
 
 /* Cor por seção -- tons naturais distintos, dentro da mesma família
-   "floresta" do tema. Reaproveita os hex já usados quando "Aba Coleta"/
-   "Aba Conversão" eram passos numerados separados. */
-.md-nav__item.nav-flow.nav-flow-1 { border-left-color: #2f5233; } /* Aba Coleta -- verde floresta (== primary) */
-.md-nav__item.nav-flow.nav-flow-2 { border-left-color: #1f6f78; } /* Aba Conversão -- teal */
+   "floresta" do tema. Reaproveita os hex já usados quando "Coleta"/
+   "Exportar" eram passos numerados separados. */
+.md-nav__item.nav-flow.nav-flow-1 { border-left-color: #2f5233; } /* Coleta -- verde floresta (== primary) */
+.md-nav__item.nav-flow.nav-flow-2 { border-left-color: #1f6f78; } /* Exportar -- teal */
 
 /* Páginas-filhas expandidas (revisão de 2026-07-21, pedido do mantenedor: as
    páginas ficavam quase flush com o texto da seção pai, sem indentação

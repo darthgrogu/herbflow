@@ -3,9 +3,13 @@
 # todos os metadados da planilha replicados em cada linha.
 #
 # Não é específico de um dataset -- funciona com qualquer artefato limpo
-# gerado pelo gerador de artefato, desde que a pasta apontada seja a do
-# artefato limpo (a que tem `metadata.xlsx` + `sessions/` diretamente
-# dentro).
+# gerado pela exportação do HerbFlow, desde que a pasta apontada seja a do
+# artefato limpo (a que tem `metadata.xlsx` diretamente dentro).
+#
+# Funciona com os dois jeitos de organizar as leituras da janela Exportar:
+#   - por sessão (padrão iHerbSpec): sessions/<sessionId>/<arquivo>;
+#   - por taxonomia: a coluna `folderpath` do metadata.xlsx diz a pasta de
+#     cada leitura (taxonomy/<familia>/<genero>/<especie>/...).
 #
 # Uso:
 #   source("carregar_artefato.R")
@@ -48,13 +52,22 @@ carregar_artefato_limpo <- function(pasta_artefato) {
     linha <- metadata[i, , drop = FALSE]
     nome_arquivo <- linha[["filename"]]
     sessao <- linha[["sessionid"]]
+    pasta_leitura <- if ("folderpath" %in% names(linha)) linha[["folderpath"]] else NA
 
-    if (is.na(nome_arquivo) || is.na(sessao)) {
+    if (is.na(nome_arquivo)) {
       # Linha sem leitura casada nesta camada -- não é erro, só não tem espectro.
       next
     }
 
-    caminho_csv <- file.path(pasta_artefato, "sessions", as.character(sessao), nome_arquivo)
+    if (!is.na(pasta_leitura) && nzchar(trimws(as.character(pasta_leitura)))) {
+      # Organização por taxonomia: a coluna folderpath diz onde está.
+      caminho_csv <- file.path(pasta_artefato, as.character(pasta_leitura), nome_arquivo)
+    } else if (!is.na(sessao)) {
+      # Organização por sessão (padrão iHerbSpec).
+      caminho_csv <- file.path(pasta_artefato, "sessions", as.character(sessao), nome_arquivo)
+    } else {
+      next
+    }
     if (!file.exists(caminho_csv)) {
       ausentes <- c(ausentes, caminho_csv)
       next

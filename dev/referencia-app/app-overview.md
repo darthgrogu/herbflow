@@ -1,142 +1,139 @@
 # HerbFlow — visão geral do app (fonte de referência para o guia)
 
 > **O que é este arquivo**: um resumo curado do que o aplicativo `HerbFlow.exe`
-> faz HOJE, extraído em 2026-09-21 do `CLAUDE.md` do repo de origem
-> (`pytkinter_iherbspec_parser`, hoje pasta-irmã deste repo, fora desta
-> árvore — ver `CLAUDE.md` §1/§3/§10). Existe porque aquele repo é privado e
-> pode não estar acessível pra quem for reescrever o guia (`dev/mkdocs/docs/`)
-> — mesmo padrão já usado antes: quando o `herbflow-excel` foi arquivado,
-> suas descrições de campo em 3 idiomas foram resgatadas para
-> `pytkinter_iherbspec_parser/docs/referencia/descricoes-campos-i18n.json`
-> (NAQUELE repo, não neste — ver `pytkinter_iherbspec_parser/CLAUDE.md` §86.1),
-> pelo mesmo motivo: capturar o que importa antes do repo de origem ficar
-> inacessível.
+> faz HOJE, extraído em **2026-10-03** do `CLAUDE.md` do repo de origem
+> (`pytkinter_iherbspec_parser`, pasta-irmã deste repo, fora desta árvore — ver
+> `CLAUDE.md` §1/§3/§10) e conferido contra o código (rótulos de interface,
+> dicionário de campos, constantes). Existe porque aquele repo é privado e pode
+> não estar acessível pra quem for reescrever o guia (`dev/mkdocs/docs/`).
 >
-> **Isto NÃO é a fonte de verdade** — é um resumo, ponto-no-tempo, escrito por
-> um agente com acesso aos dois repos. Se você tiver acesso ao
-> `pytkinter_iherbspec_parser/CLAUDE.md` de verdade, prefira ele (é extenso,
-> ~800KB, cada decisão datada e justificada). Este arquivo não é publicado no
-> site (fica fora de `dev/mkdocs/docs/`, não passa pelo `nav:` do MkDocs) —
-> é só material de apoio pra quem escreve.
+> **Isto NÃO é a fonte de verdade** — é um resumo, ponto-no-tempo. Se tiver
+> acesso ao `pytkinter_iherbspec_parser/CLAUDE.md` (extenso, cada decisão
+> datada), prefira ele. Este arquivo não é publicado no site (fica fora de
+> `dev/mkdocs/docs/`) — é só material de apoio pra quem escreve.
+>
+> **Histórico**: a versão anterior deste arquivo (2026-09-21) descrevia o app
+> como duas abas, Coleta e Conversão. Isso ficou **obsoleto em 2026-09-28**
+> (§122 do parser). O guia foi reescrito em 2026-10-03 (ver `CLAUDE.md` §17).
+> **Sempre que o parser avançar, ressincronize este arquivo ANTES de editar o
+> guia** — foi exatamente esse atraso que deixou o guia descrevendo uma aba que
+> não existia mais.
 
-## O aplicativo
+## Estado da versão
 
-**HerbFlow** — um único aplicativo desktop Windows (`.exe` via PyInstaller),
-janela com o título **"HerbFlow - iHerbSpec Parser"**. É um `ttk.Notebook`
-(Tkinter) com **duas abas**: **Coleta** e **Conversão**. As duas compartilham
-o mesmo console de log, na parte inferior da janela.
+- Versão `0.3.0`, branch `lancamento-v0.3` do parser (sem tag `v0.3.0` ainda, sem
+  remoto; o plano do parser: teste local → juntar ao `main` → publicar a release
+  no repo de distribuição → atualizar o guia). `HerbFlow.exe` buildado em
+  2026-10-02, ~52 MB, a partir do `.venv` do projeto (§130).
+- A v0.4 (app centrado no espécime, três bases de dados, dicionário editável,
+  **API do herbário INPA**) é visão registrada (§118/§120/§121), **não** faz
+  parte da v0.3 e **não deve vazar** para o guia como se existisse.
 
-Até a v0.2.x existiam DOIS programas separados: uma planilha Excel/VBA
-(`herbflow-excel`) para registrar metadados, e este parser Python, que só
-convertia uma planilha já pronta. **Isso mudou na v0.3** (2026-08-25): o
-motor de expansão de lote inteiro foi portado do VBA para dentro deste app
-(`src/herbflow_collect/`, código puro sem UI, mesmo princípio de
-`src/iherbspec_parser/`) — a aba Coleta faz hoje tudo que a planilha fazia.
-**A planilha Excel foi descontinuada** (decisão definitiva do mantenedor,
-não um congelamento temporário) — não é mais parte do fluxo, não deve ser
-mencionada no guia como se ainda existisse.
+## A janela
 
-## Aba Coleta
+Título "HerbFlow". **A Coleta ocupa a janela inteira** — não existem mais as
+abas "1. Coleta"/"2. Conversão" (§122). Não há console (as mensagens vão para
+`%APPDATA%\HerbFlow\logs\herbflow.log`, que gira em `.log.1` acima de 1 MB; o
+link "Ver detalhes técnicos" da janela Exportar o abre; há também `crash.log`).
 
-Registra os metadados da coleta (o que a planilha Excel fazia) e monta a
-tabela que a aba Conversão consome depois. Peças principais:
+- **Barra de ações**: Abrir tabela, 💾 Salvar, **Salvar como…**, Importar dados
+  (planilhas antigas/terceiros), Fechar tabela, Limpar tabela, Inserir linha(s),
+  engrenagem **Configurar**, e à direita **Exportar…** (destaque).
+- **Configurar** (diálogo): abas *Sessão / Instrumento*, *Padrões*, *Estrutura da
+  Sessão* (a "receita" do lote), *Campos do grid* e *Definições Gerais*.
+- **Painéis recolhíveis**: à esquerda "Gerar lote" (cadastro de espécimes + botão
+  Gerar lote…); à direita "Espécime" (foto + marcação + preenchimento rápido).
+- **Faixa da pasta de trabalho** (abaixo da barra do grid) e **barra de status**
+  (sessões/espécimes/leituras/fotos/erros/avisos; clicar em erros/avisos vai ao
+  próximo problema).
+- **Lateral de ícones** (Espectral / Imagens) **só existe se a seção Imagens
+  estiver ligada** — por padrão vem **desligada** (§129); Espectral é sempre ativa.
+- Idiomas **pt / en / es** (Definições Gerais; vale ao reabrir a tela; a janela
+  Exportar também é traduzida). Mensagens de progresso do conversor e o log
+  ficam em português de propósito.
 
-- **Configuração de sessão/instrumento** — diálogo com os dados que valem
-  para o lote inteiro (sessionId, operador, instrumento, defaults de campo).
-- **Cadastro de espécimes** — pensado para o fluxo real de bancada: leitor de
-  código de barras, um espécime de cada vez (não é importação em massa de
-  arquivo). Lista em formato de cartões, com edição depois de cadastrado.
-- **Grid de dados** (`tksheet`) — os ~44 campos do protocolo + campos
-  próprios, edição tipo planilha: pintura de linha por cor, preenchimento
-  rápido por célula, colunas arrastáveis/ocultáveis, dropdowns de enum.
-  Testado com lotes reais de até 10 mil linhas.
-- **Gerar Lote** — expande a "receita" do lote nas linhas finais (o mesmo
-  motor de defaults + indexador + gerador de `filename_prefix` que a
-  planilha VBA tinha, portado 1:1, com barra de progresso). Pode gerar em
-  modo **rascunho** (sem Session ID ainda) para revisar antes de atribuir a
-  sessão de verdade.
-- **Painel de Flags** — seletor visual, por categoria, dos códigos de
-  `measurementFlags` do protocolo.
-- **Foto do espécime + marcação do ponto de leitura** (recurso maduro desde
-  2026-09-04, refinado em ~18 rodadas até 2026-09-17 — não é mais promessa
-  futura, é recurso real e testado):
-  - Uma **foto por espécime** (compartilhada por todas as leituras dele); um
-    **marcador (x, y em pixel)** por **leitura**, indicando onde na foto
-    aquele ponto foi medido. Suporta **frente/verso** (`markerFace`).
-  - Painel com zoom/pan; clique marca, arrastar navega.
-  - As fotos ficam numa pasta `photos/`, **ao lado do arquivo da tabela**
-    (mesma lógica de portabilidade da pasta `readings/` do conversor) — a
-    unidade de trabalho é "tabela + `readings/` + `photos/`" viajando junto.
-  - Arquitetura deliberada: **a tabela é sempre a fonte da verdade** — não
-    existe mais nenhum índice/catálogo separado por trás (um JSON de índice
-    foi tentado e removido, §98 do CLAUDE.md de origem, por divergir da
-    tabela em cenários reais).
-  - Mesmo conceito de coordenada de um app mobile (Android) irmão, em
-    desenvolvimento à parte — para os dois poderem trocar dado sem
-    conversão de referencial no futuro. O app mobile **não faz parte** deste
-    `.exe` desktop.
-- **Exportação**: um arquivo `<nome>.herbflow.json` (config + receita do
-  lote) + a tabela em CSV/XLSX. É essa tabela (CSV/XLSX) que a aba Conversão
-  lê depois — validada sem NENHUMA linha rejeitada, zero mudança de código
-  do lado do conversor precisou ser feita para aceitar o que a Coleta gera.
-- Também importa uma planilha `.xlsm` antiga (só leitura, caminho de
-  compatibilidade para quem ainda tem dado gerado no formato anterior).
+## Coleta
 
-## Aba Conversão
+- **Cadastro de espécimes**: um de cada vez, leitor de código de barras; campos
+  Cód. Herbário, **Família**, **Gênero**, Nome científico, Qualificador,
+  Determinador, Data. Cartões com miniatura; edição depois de cadastrado.
+  Checkbox "Buscar na API do herbário INPA" existe mas **não tem efeito** ainda.
+- **Grid** (tksheet): edição tipo planilha, pintura de linha, preenchimento
+  rápido, colunas arrastáveis/ocultáveis, dica de campo no cabeçalho, 10 mil
+  linhas testadas.
+- **Validação** (§126): regras num **dicionário central** (`herbflow_fields`);
+  erro = vermelho (impede exportar), aviso = âmbar; o **número da linha** também
+  é colorido; "Destacar problemas no grid"; clicar em "N erro(s)" navega. "Sem
+  arquivo" NÃO é erro de validação.
+- **Pasta de trabalho** (§127): a pasta onde a tabela foi salva; contém
+  `readings/` e `photos/`. Varredura a cada ~3 s (checkbox "automático", botão ↻),
+  casando `filename_prefix` com os arquivos pela MESMA regra da exportação.
+  Colunas calculadas **📄 Arquivos / 📄 Situação** (verde OK, âmbar sem `_r`, cinza
+  sem arquivo, laranja sem principal, roxo repetida) — nunca entram na tabela
+  nem na exportação; checkbox "colunas no grid" as esconde.
+- **Salvar**: CSV ou XLSX, gravação atômica (+ `.bak` da configuração). **Salvar
+  como…** em outra pasta muda a pasta de trabalho, leva as fotos e *oferece*
+  copiar as leituras. Reabre a última tabela sozinho; faixa amarela explica o
+  motivo se não reabrir (arquivo sumiu, pasta temporária/.zip, em uso, ilegível).
+- **Recuperação** (§134): cópia a cada minuto das alterações não salvas, ligada
+  por padrão; oferecida na abertura após fechamento inesperado.
+- **Lista para o equipamento** (§132): opcional (desligada), grava
+  `<tabela>_equipment.csv` com coluna `Sample ID` = `filename_prefix`. **Ainda
+  não validada no software real** (ISC MetaScan) na data de §132.
+- **Equipamentos**: InnoSpectra (agora também ISC MetaScan 2.x, onde o `_r`
+  vem ANTES do carimbo — §131) e ASD FieldSpec.
+- Campos: 50 em `EXPORT_COLUMN_ORDER`; entidades `specimen`/`reading`/`session`/
+  `image_link`. Novos desde 09-21: `family`, `genus`, `markerFace`, `photoFile`.
+- Importa `.xlsm` antigo (só leitura) e dados de terceiros por mapeamento de colunas.
 
-É o parser original, essencialmente inalterado em conceito pela v0.3: recebe
-uma pasta com a tabela de metadados + uma subpasta `readings/` (arquivos do
-equipamento) e produz o artefato estruturado no protocolo de referência
-(hoje, **iHerbSpec v1.2.1**) — duas camadas (bruta preservada + limpa
-unificada), mais um relatório único `RELATORIO.html` com inventário, avisos
-e gráficos exploratórios (visão geral por espécie/equipamento, deriva
-temporal, exportável em PDF).
+## Foto e marcadores (§92–§114)
+
+Uma foto por espécime; um marcador (x, y) por leitura + `markerFace`
+(frente/verso). Alfinete **desenhado por código** (sem `pointer.png`), cor/forma
+por `targetClass`; modos: Alfinete / Alfinete + etiqueta (padrão) / Só etiqueta /
+**Alvo (exportação)** / Ocultar; Legenda; mouse-over "levanta" o alfinete. Fotos
+vão para um armazém provisório e, ao salvar, para `photos/` ao lado da tabela.
+Na exportação, `photos/annotated/` (checkbox, ligado) recebe cópias na MESMA grade
+de pixels, com **alvo de janela transparente** (centro = ponto) + etiqueta; o anel
+codifica classe + face + índice (16 setores + CRC), legível sem cor.
+**A LEITURA/detecção dos alvos NÃO está no app** — vive em
+`examples/marker_detection/` (exemplo, usa OpenCV, fora do `.exe`; §119).
+
+## Exportar… (§122, §124, §125, §128)
+
+Janela de **tela única**: Origem (tabela da Coleta | planilha de fora, formato
+antigo), Destino (pasta — iHerbSpec; "Herbário INPA · em breve" desabilitado),
+Salvar em, Nome, Incluir (limpo, fotos no bruto/no limpo, fotos anotadas),
+Organizar (**por sessão** `sessions/<sessionId>/` | **por taxonomia**
+`taxonomy/<família>/<gênero>/<espécie>/`, com coluna `folderpath` no
+`metadata.xlsx`), Mais opções (equipamento). **Conferência automática** ao abrir:
+pendências ✖ (impedem: linhas incompletas, pasta de leituras ausente, leitura sem
+arquivo / sem principal / repetida / arquivo sobrando) e ⚠ (avisam: sem `_r`, tipo
+desconhecido, sem família/gênero). Etapas "i de 8" com barra; resultado com
+Abrir pasta / Abrir relatório; rejeição mostra motivos. Conflito com exportação
+anterior pede confirmação (apaga). Saída: `artefato_iherbspec_rawfiles/`,
+`artefato_iherbspec_cleaned/` (opcional), `RELATORIO.html` ou
+`RELATORIO_REJEICAO.md`, dentro de `iherbspec_dataset_output/` (ou o nome dado).
 
 ## Terminologia a usar no guia (e o que evitar)
 
-- **HerbFlow** é o nome do app — não "o parser" sozinho, não "a planilha".
-- As duas abas chamam-se **Coleta** e **Conversão** — não "planilha" e
-  "parser" como coisas separadas.
-- **Nunca mais** descrever o fluxo como "duas ferramentas independentes,
-  propositalmente não integradas" — isso descreve a v0.2.x, que não existe
-  mais. É um único app.
-- Arquivo do pacote: **`HerbFlow.exe`** (nome de empacotamento — ver
-  `CLAUDE.md` deste repo §10.3/mais recente; o nome de build de origem pode
-  divergir até o mantenedor ajustar `build_exe.ps1` no repo de origem).
-- Protocolo de referência continua **iHerbSpec v1.2.1** — o app não depende
-  dele exclusivamente (narrativa "herbflow é o fluxo, iHerbSpec é a base de
-  hoje", já estabelecida no guia, `CLAUDE.md` §8.6-b — isso não mudou).
+- **HerbFlow** = o app. **Coleta** = a janela principal. **Exportar…** = o botão /
+  a janela. **Artefato** = a saída.
+- **Nunca mais** "aba Conversão", "3 passos sequenciais", "console", "Gerar
+  artefatos", "duas ferramentas independentes", "planilha".
+- O protocolo (iHerbSpec v1.2.1) é **aplicado na exportação**, não na coleta.
 
-## O que NÃO existe mais (cuidado ao herdar texto antigo do guia)
+## O que NÃO existe (cuidado ao herdar texto antigo)
 
-- Planilha Excel/VBA (`herbflow_iHerbSpec.xlsm`) como artefato do pacote —
-  descontinuada, não é mais gerada nem distribuída.
-- Menu/formulários do Excel ("menu iHerbSpec", `frmConfig`, `frmSpecimen`
-  etc.) como interface do usuário — viraram diálogos Tkinter na aba Coleta.
-- Aviso de desbloqueio de macro do Windows ("Mark of the Web" em `.xlsm`) —
-  não se aplica mais a nada que o pacote distribui.
-- Dataset de exemplo em formato de planilha `.xlsm`/`.xlsx` — mesmo que um
-  dataset de exemplo volte a ser oferecido um dia, o formato de entrada da
-  Coleta não é mais esse.
+Planilha Excel/VBA e o aviso de macro; a aba Conversão e o console; `.herbflow.json`
+ao lado da tabela (só existe a configuração global em `%APPDATA%`); datasets de
+exemplo no pacote; leitura de alvos dentro do app; API do INPA; várias fotos por
+espécime; anotação de outros elementos na imagem; dicionário editável.
 
-## Onde aprofundar (só se você tiver acesso ao repo de origem)
+## Onde aprofundar (só se tiver acesso ao repo de origem)
 
-`pytkinter_iherbspec_parser/CLAUDE.md`, seções:
-
-- **§57** — decisão e arquitetura da v0.3 (motor de coleta sai do Excel/VBA
-  e vira parte do app); tabela de por-que de cada escolha técnica.
-- **§58–§91** — evolução da aba Coleta (grid, flags, importação, i18n em
-  andamento).
-- **§92–§109** — foto do espécime + marcação do ponto de leitura, do
-  protótipo à arquitetura atual ("a tabela é a fonte da verdade").
-- **§85–§86** — consolidação da v0.3 (versão 0.3.0), tentativa de unificar
-  os dois repos e por que foi revertida.
-
-## Proveniência
-
-Escrito em 2026-09-21 por uma sessão do Claude Code rodando localmente na
-máquina do mantenedor, com os dois repos (`collection_package_mvp1.0` e
-`pytkinter_iherbspec_parser`) visíveis lado a lado no disco — não presumido,
-conferido linha a linha no `CLAUDE.md` de origem antes de escrever cada
-afirmação acima. Pode ficar desatualizado se o app continuar evoluindo depois
-desta data — confira o repo de origem quando possível.
+`pytkinter_iherbspec_parser/CLAUDE.md`: **§110–§119** (marcadores próprios e alvo),
+**§120–§122** (seções, visão de produto, janela Exportar), **§123/§133/§134**
+(segurança do trabalho), **§124–§125** (Exportar em tela única, taxonomia),
+**§126–§127** (regras centrais, pasta de trabalho), **§128–§132** (fechamento da
+v0.3, build, MetaScan, lista do equipamento).

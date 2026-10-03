@@ -1,8 +1,8 @@
 # Pasta de imagens (capturas de tela)
 
-> **Nota (2026-09-21)**: reorganizado junto com o nav em torno das duas abas
-> do app (ver `CLAUDE.md` §11). As pastas `planilha/`/`coleta/`/`parser/`/
-> `saida/` da v0.2.x não existem mais.
+> **Nota (2026-10-03)**: as subpastas agora seguem as seções `coleta/` e
+> `exportar/` do guia (ver `CLAUDE.md` §17; antes eram `aba-coleta/` e
+> `aba-conversao/`, e antes disso `planilha/`/`coleta/`/`parser/`/`saida/`).
 
 Convenção: uma subpasta por seção de topo do guia, espelhando as pastas de
 `docs/` — a subpasta pode não existir ainda no git (pastas vazias não são
@@ -11,17 +11,17 @@ versionadas), crie-a ao salvar a primeira imagem daquela seção.
 ```
 assets/images/
 ├── guia-rapido/
-├── aba-coleta/
-└── aba-conversao/
+├── coleta/
+└── exportar/
 ```
 
 ## Imagem que já existe: referência normal
 
 ```markdown
-![Aba Coleta com um espécime cadastrado](../assets/images/aba-coleta/cadastro-especime.png)
+![Coleta com um espécime cadastrado](../assets/images/coleta/cadastro-especime.png)
 ```
 
-Ajuste o `../` conforme a profundidade da página (`docs/aba-coleta/*.md` usa
+Ajuste o `../` conforme a profundidade da página (`docs/coleta/*.md` usa
 `../assets/…`; `docs/*.md` direto usa `assets/…`, sem subir nível).
 **Escreva o alt text de verdade** — é o que aparece se a imagem não carregar
 e o que um leitor de tela lê em voz alta.

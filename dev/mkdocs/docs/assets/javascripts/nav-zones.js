@@ -1,8 +1,8 @@
 /* =========================================================================
    nav-zones.js — colore as duas seções de referência do menu lateral, uma
-   por aba do app (ver CLAUDE.md §11):
-   - Aba Coleta   (verde-floresta, nav-flow-1)
-   - Aba Conversão (teal, nav-flow-2)
+   por parte do guia (ver CLAUDE.md §11):
+   - Coleta   (verde-floresta, nav-flow-1)
+   - Exportar (teal, nav-flow-2)
 
    Reescrito em 2026-09-21: até então detectava um "fluxo" de passos
    numerados ("1. Preparando a planilha" etc., ver histórico em §8.5/§8.8),
@@ -11,7 +11,7 @@
    numerada saiu do nav -- o passo a passo agora vive só no Guia rápido, em
    formato de checklist. O que sobra são duas seções de REFERÊNCIA (sem
    ordem obrigatória entre si), por isso: detecção por rótulo EXATO ("Aba
-   Coleta"/"Aba Conversão", não mais prefixo numérico), sem rótulo de zona
+   Coleta"/"Exportar", não mais prefixo numérico), sem rótulo de zona
    acima delas (o próprio nome do item já diz do que se trata) e sem abrir
    sozinho na primeira visita (não é mais um passo a passo a seguir em
    ordem, é referência a consultar sob demanda).
@@ -20,7 +20,7 @@
    classes CSS (estilos em assets/stylesheets/extra.css) — funciona offline.
    ========================================================================= */
 (function () {
-  var SECTION_LABELS = ["Aba Coleta", "Aba Conversão"];
+  var SECTION_LABELS = ["Coleta", "Exportar"];
 
   function labelText(item) {
     var node = item.querySelector(":scope > .md-nav__link, :scope > label");

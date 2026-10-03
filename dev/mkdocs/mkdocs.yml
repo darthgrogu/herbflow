@@ -146,29 +146,36 @@ nav:
   # Reestruturado em 2026-09-21 (ver CLAUDE.md §11): a zona "Teste o fluxo"
   # (3 passos numerados, simulando um pipeline entre duas ferramentas) saiu
   # -- esse passo a passo agora vive só no Guia rápido, em formato de
-  # checklist. O que sobra aqui são DUAS seções de referência, uma por aba
-  # do app (Coleta / Conversão) -- não mais uma sequência "step 1, step 2,
-  # step 3", já que documentação de referência não tem ordem obrigatória de
-  # leitura. nav-zones.js detecta essas duas pelo rótulo exato ("Aba Coleta"/
-  # "Aba Conversão"), não mais por prefixo numérico.
+  # checklist. O que sobra aqui são DUAS seções de referência -- não mais uma
+  # sequência "step 1, step 2, step 3", já que documentação de referência não
+  # tem ordem obrigatória de leitura. nav-zones.js detecta essas duas pelo
+  # rótulo exato, não por prefixo numérico.
+  #
+  # Revisto em 2026-10-03 (ver CLAUDE.md §17): a aba Conversão deixou de
+  # existir no app (virou a janela "Exportar…"), então as seções agora são
+  # "Coleta" (a janela principal) e "Exportar" (a ação que gera o artefato).
+  # NÃO são do mesmo peso -- Exportar é bem menor de propósito. Se mudar um
+  # rótulo, mude também SECTION_LABELS em assets/javascripts/nav-zones.js.
   - Introdução: index.md
   - 🚀 Guia rápido: guia-rapido.md
   - Entendendo o fluxo: entendendo-o-fluxo.md
-  - Aba Coleta:
+  - Coleta:
       # Sem rótulo explícito no primeiro item de propósito (revisão de
       # 2026-07-23, ver CLAUDE.md §8.18): item sem "Label:" faz o MkDocs usar
       # o H1 da própria página como título -- evita que os botões
       # Anterior/Próxima do rodapé mostrem "Visão geral" sem contexto.
-      - aba-coleta/index.md
-      - Sessão e cadastro de espécimes: aba-coleta/sessao-e-especimes.md
-      - Grid e geração do lote: aba-coleta/grid-e-lote.md
-      - Foto e marcação do ponto de leitura: aba-coleta/foto-e-marcacao.md
-      - Dicionário de campos: aba-coleta/dicionario-de-campos.md
-  - Aba Conversão:
-      - aba-conversao/index.md
-      - Preparando as leituras do equipamento: aba-conversao/preparando-leituras.md
-      - Rodando o gerador: aba-conversao/rodando-o-gerador.md
-      - O artefato de saída: aba-conversao/artefato-de-saida.md
+      - coleta/index.md
+      - Sessão e cadastro de espécimes: coleta/sessao-e-especimes.md
+      - Grid, validação e lote: coleta/grid-e-lote.md
+      - Pasta de trabalho e leituras: coleta/pasta-de-trabalho.md
+      - Fotos e marcadores: coleta/fotos-e-marcadores.md
+      - Imagens anotadas e leitura por máquina: coleta/imagens-anotadas.md
+      - Dicionário de campos: coleta/dicionario-de-campos.md
+      - Definições: coleta/definicoes.md
+  - Exportar:
+      - exportar/index.md
+      - O artefato de saída: exportar/artefato-de-saida.md
+      - Carregando em Python ou R: exportar/carregar-em-python-r.md
   - Perguntas frequentes: faq.md
   - Glossário: glossario.md
   - Feedback: feedback.md

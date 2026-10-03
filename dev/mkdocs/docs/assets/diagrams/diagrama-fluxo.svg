@@ -1,4 +1,4 @@
-<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo: aba Coleta, leituras no equipamento, pasta de leituras, aba Conversao, duas pastas de saida">
+<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo: Coleta, leituras no equipamento, pasta de leituras, Exportar, duas pastas de saida">
   <defs>
     <marker id="arrow-fluxo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#6b9bc3"/>
@@ -10,7 +10,7 @@
     .label-sm { font-family: -apple-system, Segoe UI, Arial, sans-serif; font-size: 12px; fill: #222; text-anchor: middle; }
     .arrow { stroke: #6b9bc3; stroke-width: 2; fill: none; marker-end: url(#arrow-fluxo); }
     /* Pulso animado (2026-09-21, v1 -- ver CLAUDE.md §12): percorre o
-       trecho horizontal principal (Aba Coleta -> Aba Conversão), sugerindo
+       trecho horizontal principal (Coleta -> Exportar), sugerindo
        "seu dado atravessando o fluxo". Definido DENTRO do próprio SVG (não
        no CSS da página) porque a imagem é referenciada por tag img no
        Markdown -- uma folha de estilo/@keyframes externa nunca alcançaria
@@ -35,7 +35,7 @@
   </style>
 
   <rect class="box" x="10" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="85" y="115">Aba Coleta</text>
+  <text class="label" x="85" y="115">Coleta</text>
   <text class="label-sm" x="85" y="135">cadastro +</text>
   <text class="label-sm" x="85" y="150">sessão</text>
 
@@ -44,13 +44,13 @@
   <text class="label" x="285" y="135">equipamento</text>
 
   <rect class="box" x="410" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="485" y="120">Pasta</text>
-  <text class="label" x="485" y="140">readings/</text>
+  <text class="label" x="485" y="115">Pasta de</text>
+  <text class="label" x="485" y="135">trabalho</text>
+  <text class="label-sm" x="485" y="152">(readings/)</text>
 
   <rect class="box" x="610" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="685" y="115">Aba</text>
-  <text class="label" x="685" y="135">Conversão</text>
-  <text class="label-sm" x="685" y="152">(HerbFlow.exe)</text>
+  <text class="label" x="685" y="122">Exportar…</text>
+  <text class="label-sm" x="685" y="142">(botão da Coleta)</text>
 
   <path class="arrow" d="M160,125 L205,125"/>
   <path class="arrow" d="M360,125 L405,125"/>

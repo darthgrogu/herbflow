@@ -13,42 +13,43 @@ num artefato padronizado, pronto para arquivar e compartilhar. Ele não
 depende de um formato único de ferramenta: é o mesmo fluxo, esteja ele num
 app desktop, num app mobile ou num equipamento integrado.
 
-## Um único app, duas abas
+## Um único app, uma janela de trabalho
 
 **HerbFlow** é o aplicativo desktop (`HerbFlow.exe`) que implementa esse
-fluxo hoje. Ele tem duas abas:
-
-- **Coleta** — onde você registra os metadados de cada espécime (sessão,
-  instrumento, tecido, e opcionalmente uma foto com o ponto de leitura
-  marcado) e monta a tabela de leituras esperadas.
-- **Conversão** — depois da coleta com o equipamento, junta essa tabela com
-  os arquivos de leitura e produz o artefato final de dados, organizado e
-  pronto para arquivar/compartilhar.
+fluxo hoje. O trabalho acontece na **Coleta**: você registra os metadados de
+cada espécime (sessão, instrumento, tecido, e opcionalmente uma foto com o
+ponto de leitura marcado), monta a tabela de leituras esperadas e acompanha,
+ao vivo, os arquivos que o equipamento vai gravando na pasta de trabalho.
+Quando está tudo certo, o botão **Exportar…** confere o conjunto e gera o
+resultado final.
 
 !!! info "Não é mais duas ferramentas separadas"
-    Até a v0.2, a coleta de metadados era feita numa planilha Excel à parte,
-    e só a conversão rodava neste app. A partir da v0.3, as duas etapas
-    vivem no mesmo aplicativo — sem planilha separada, sem exportar e
-    reimportar nada à mão entre uma etapa e outra.
+    Até a v0.2, a coleta de metadados era feita numa planilha Excel à parte, e
+    só a conversão rodava neste app. A partir da v0.3, tudo vive no mesmo
+    aplicativo — sem planilha separada, sem exportar e reimportar nada à mão. E
+    a antiga aba **Conversão** deixou de existir: exportar é agora uma **ação**
+    da Coleta, não uma etapa à parte.
 
 ## O caminho, de ponta a ponta
 
-![Fluxo: aba Coleta, leituras no equipamento, pasta de leituras, aba Conversão, duas pastas de saída](assets/diagrams/diagrama-fluxo.svg)
+![Fluxo: Coleta, leituras no equipamento, pasta readings/, Exportar, duas pastas de saída](assets/diagrams/diagrama-fluxo.svg)
 
-O caminho completo tem 3 etapas, sempre nesta ordem — e é exatamente esse o
+O caminho completo tem 3 momentos, sempre nesta ordem — e é exatamente esse o
 caminho que o [Guia rápido](guia-rapido.md) percorre com você, na prática:
 
-1. **Aba Coleta** — você configura a sessão, cadastra os espécimes, gera a
-   tabela de leituras esperadas e define a pasta `readings/` ao lado da
-   tabela exportada. Ver [Aba Coleta](aba-coleta/index.md).
+1. **Coleta** — você configura a sessão, cadastra os espécimes, gera a tabela
+   de leituras esperadas e a **salva** numa pasta sua. Essa pasta passa a ser a
+   **pasta de trabalho**. Ver [Coleta](coleta/index.md).
 2. **Leituras no equipamento** — com a tabela como guia, você opera o
-   equipamento espectral e salva cada leitura na pasta `readings/`. Ver
-   [Preparando as leituras do equipamento](aba-conversao/preparando-leituras.md).
-3. **Aba Conversão** — lê a tabela + a pasta de leituras e converte tudo,
-   produzindo o artefato de saída: uma pasta com os dados **brutos**
-   (arquivos originais, só renomeados) e outra com os dados **limpos**
-   (leituras unificadas, prontas para análise), mais um relatório do que foi
-   processado. Ver [Aba Conversão](aba-conversao/index.md).
+   equipamento espectral e salva cada leitura na subpasta `readings/` da pasta
+   de trabalho. O app confere os arquivos **enquanto você coleta** e mostra o que
+   já tem leitura e o que falta. Ver [Pasta de trabalho e
+   leituras](coleta/pasta-de-trabalho.md).
+3. **Exportar…** — a janela confere a tabela e a pasta de leituras e produz o
+   artefato de saída: uma pasta com os dados **brutos** (arquivos originais,
+   só renomeados) e outra com os dados **limpos** (leituras unificadas, prontas
+   para análise), mais um relatório do que foi processado. Ver
+   [Exportar](exportar/index.md).
 
 ## O mesmo fluxo, vários formatos
 
@@ -68,24 +69,24 @@ compartilhável entre cientistas e herbários.
 ## Protocolo de referência
 
 Nesta fase de teste usamos o **iHerbSpec (v1.2.1)** como protocolo de
-referência: é o que a aba Coleta preenche e o que o artefato de saída segue
-hoje. O objetivo de longo prazo é um HerbFlow **multi-protocolo** —
-personalizar campos e adicionar outros protocolos além do iHerbSpec — mas
-isso ainda não existe nesta versão (ver [Dicionário de
-campos](aba-coleta/dicionario-de-campos.md)).
+referência: é o que a Coleta preenche e o que o artefato de saída segue hoje. O
+protocolo só é **aplicado na exportação** — na coleta você trabalha com os
+campos do HerbFlow. O objetivo de longo prazo é um HerbFlow **multi-protocolo**
+— personalizar campos e adicionar outros protocolos além do iHerbSpec — mas isso
+ainda não existe nesta versão (ver [Dicionário de
+campos](coleta/dicionario-de-campos.md)).
 
 !!! note "Isto é um teste de fluxo, não o produto final"
     O objetivo é testar com pessoas reais em campo se o caminho coleta →
-    conversão funciona bem na prática — qualquer dificuldade ou confusão
-    que você encontrar é exatamente o tipo de feedback que este teste está
-    procurando. O toolkit (e este guia) vai evoluir a partir do que
-    testadores reais relatarem — **qualquer feedback seu é valioso** para o
-    aprimoramento da ferramenta. Ver [Feedback](feedback.md).
+    exportação funciona bem na prática — qualquer dificuldade ou confusão que
+    você encontrar é exatamente o tipo de feedback que este teste está
+    procurando. O toolkit (e este guia) vai evoluir a partir do que testadores
+    reais relatarem — **qualquer feedback seu é valioso** para o aprimoramento
+    da ferramenta. Ver [Feedback](feedback.md).
 
 ## Por onde seguir
 
 - Ainda não testou? Vá para o **[Guia rápido](guia-rapido.md)** — um
   passo a passo curto, em formato de checklist.
-- Quer o detalhe de uma aba específica? Veja **[Aba
-  Coleta](aba-coleta/index.md)** ou **[Aba
-  Conversão](aba-conversao/index.md)**.
+- Quer o detalhe de alguma parte? Veja **[Coleta](coleta/index.md)** (a janela
+  principal) ou **[Exportar](exportar/index.md)** (a geração do resultado).
