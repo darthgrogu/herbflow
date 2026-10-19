@@ -8,7 +8,7 @@ organizar as leituras** da janela Exportar (por sessão ou por taxonomia — ver
 [O artefato de saída](artefato-de-saida.md#como-as-leituras-sao-organizadas)).
 
 O que os dois fazem, igual nos dois idiomas: leem o `metadata.xlsx` e, para cada
-linha, carregam o espectro correspondente — em `sessions/<sessão>/` ou na pasta
+linha, carregam o espectro correspondente — em `readings/<sessão>/` ou na pasta
 indicada pela coluna `folderpath` —, juntando tudo numa única tabela **longa**:
 uma linha por combinação de (leitura, comprimento de onda), com todos os
 metadados replicados. É o formato mais direto para começar uma análise (filtrar

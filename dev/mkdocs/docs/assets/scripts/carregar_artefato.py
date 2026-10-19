@@ -8,9 +8,11 @@ gerado pela exportação do HerbFlow, desde que a pasta apontada seja a do
 artefato limpo (a que tem `metadata.xlsx` diretamente dentro).
 
 Funciona com os dois jeitos de organizar as leituras da janela Exportar:
-  - por sessão (padrão iHerbSpec): sessions/<sessionId>/<arquivo>;
+  - por sessão: readings/<sessionId>/<arquivo>;
   - por taxonomia: a coluna `folderpath` do metadata.xlsx diz a pasta de cada
-    leitura (taxonomy/<familia>/<genero>/<especie>/...).
+    leitura (readings/<familia>/<genero>/<especie>/...).
+Artefatos gerados por versões anteriores do HerbFlow (pasta `sessions/` ou
+`taxonomy/`) também são lidos.
 
 Uso como biblioteca:
     from carregar_artefato import carregar_artefato_limpo
@@ -67,8 +69,11 @@ def carregar_artefato_limpo(pasta_artefato: str | Path) -> pd.DataFrame:
             # Organização por taxonomia: a coluna folderpath diz onde está.
             caminho_csv = pasta_artefato / Path(str(pasta_leitura)) / str(nome_arquivo)
         elif not pd.isna(sessao):
-            # Organização por sessão (padrão iHerbSpec).
-            caminho_csv = pasta_artefato / "sessions" / str(sessao) / str(nome_arquivo)
+            # Organização por sessão: readings/<sessionId>/ (até a v0.3.0 de
+            # teste a pasta se chamava sessions/ -- aceita as duas).
+            caminho_csv = pasta_artefato / "readings" / str(sessao) / str(nome_arquivo)
+            if not caminho_csv.exists():
+                caminho_csv = pasta_artefato / "sessions" / str(sessao) / str(nome_arquivo)
         else:
             continue
         if not caminho_csv.exists():

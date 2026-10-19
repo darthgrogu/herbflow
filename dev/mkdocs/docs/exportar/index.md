@@ -39,8 +39,8 @@ Tudo fica à vista numa tela só:
   **Fotos com os pontos marcados** (todas ligadas por padrão). Desmarcar o
   artefato limpo pula a limpeza das leituras (mais rápido, mas sem a pasta
   `cleaned` nem os gráficos do relatório).
-- **Organizar** — **Por sessão** (o padrão do iHerbSpec: `sessions/<sessionId>/`)
-  ou **Por taxonomia** (família › gênero › espécie). Ver
+- **Organizar** — **Por sessão** (`readings/<sessionId>/`) ou **Por
+  taxonomia** (`readings/<família>/<gênero>/<espécie>/`). Ver
   [O artefato de saída](artefato-de-saida.md#como-as-leituras-sao-organizadas).
 - **Mais opções** — **Equipamento**. O padrão é *Detectar automaticamente*; só
   mude se o equipamento não for reconhecido.

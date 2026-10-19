@@ -50,22 +50,23 @@ conferir o resultado direto, sem extrair nada.
 ## Como as leituras são organizadas
 
 Na janela Exportar, a linha **Organizar** escolhe como as leituras ficam dentro
-das duas pastas de artefato (igual nas duas camadas):
+das duas pastas de artefato (igual nas duas camadas). A pasta de cima é sempre
+**`readings/`**; o que muda é a organização dentro dela:
 
 | Opção | Onde ficam as leituras |
 |---|---|
-| **Por sessão** (padrão iHerbSpec) | `sessions/<sessionId>/` |
-| **Por taxonomia** | `taxonomy/<família>/<gênero>/<espécie>/` |
+| **Por sessão** | `readings/<sessionId>/` |
+| **Por taxonomia** | `readings/<família>/<gênero>/<espécie>/` |
 
 No modo **taxonomia**:
 
 - as leituras de **referência** (branco/preto/calibração), que não têm espécime,
-  ficam em `taxonomy/_references/<sessionId>/`;
+  ficam em `readings/_references/<sessionId>/`;
 - se faltar família, gênero ou nome científico, a leitura vai para as pastas
   `_no_family`, `_no_genus` ou `_no_species` (e a exportação avisa);
 - o `metadata.xlsx` ganha a coluna **`folderpath`**, que diz a pasta de cada
   leitura — já que ela não sai mais do `sessionId`. No modo sessão essa coluna
-  não existe, e o artefato fica exatamente como o protocolo define.
+  não existe.
 
 ## Relatório de sucesso (`RELATORIO.html`)
 

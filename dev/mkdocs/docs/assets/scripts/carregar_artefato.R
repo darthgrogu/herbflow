@@ -7,7 +7,8 @@
 # artefato limpo (a que tem `metadata.xlsx` diretamente dentro).
 #
 # Funciona com os dois jeitos de organizar as leituras da janela Exportar:
-#   - por sessão (padrão iHerbSpec): sessions/<sessionId>/<arquivo>;
+#   - por sessão: readings/<sessionId>/<arquivo> (artefatos de versões
+#     anteriores, com a pasta sessions/, também são lidos);
 #   - por taxonomia: a coluna `folderpath` do metadata.xlsx diz a pasta de
 #     cada leitura (taxonomy/<familia>/<genero>/<especie>/...).
 #
@@ -63,8 +64,12 @@ carregar_artefato_limpo <- function(pasta_artefato) {
       # Organização por taxonomia: a coluna folderpath diz onde está.
       caminho_csv <- file.path(pasta_artefato, as.character(pasta_leitura), nome_arquivo)
     } else if (!is.na(sessao)) {
-      # Organização por sessão (padrão iHerbSpec).
-      caminho_csv <- file.path(pasta_artefato, "sessions", as.character(sessao), nome_arquivo)
+      # Organização por sessão: readings/<sessionId>/ (até a v0.3.0 de teste
+      # a pasta se chamava sessions/ -- aceita as duas).
+      caminho_csv <- file.path(pasta_artefato, "readings", as.character(sessao), nome_arquivo)
+      if (!file.exists(caminho_csv)) {
+        caminho_csv <- file.path(pasta_artefato, "sessions", as.character(sessao), nome_arquivo)
+      }
     } else {
       next
     }
