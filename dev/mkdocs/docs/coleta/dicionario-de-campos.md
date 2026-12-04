@@ -125,7 +125,7 @@ tabela.
 
 ## Novidades recentes
 
-Registro rápido do que mudou, para quem já usou uma versão anterior do kit:
+Registro rápido do que mudou, para quem já usou uma versão anterior do HerbFlow:
 
 - **A partir da v0.3, não existe mais planilha Excel separada** — todos os
   campos abaixo são preenchidos direto na Coleta do `HerbFlow.exe`.

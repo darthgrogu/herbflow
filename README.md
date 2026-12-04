@@ -1,48 +1,45 @@
-# herbflow NIR Collection Kit
+# herbflow
 
-O **herbflow** é um aplicativo desktop único (`HerbFlow.exe`)
-para testar o fluxo de coleta de dados espectrais (NIR) de espécimes de
-herbário: você registra os metadados da amostra na **Coleta**, acompanha as
-leituras que o equipamento grava e, com o botão **Exportar…**, gera um pacote
-de dados organizado e pronto para arquivar/compartilhar. A partir da v0.3,
-tudo vive no mesmo app — não é mais necessário preencher uma planilha Excel
-separada.
+O **herbflow** é um fluxo de coleta de dados de espécimes de herbário. O
+**HerbFlow** (`HerbFlow.exe`) é o aplicativo desktop desse fluxo: você
+registra a sessão, o instrumento e os espécimes na **Coleta**, acompanha as
+leituras que o equipamento grava na pasta de trabalho e, com o botão
+**Exportar…**, gera um artefato organizado no formato **iHerbSpec (v1.2.1)**,
+pronto para arquivar e compartilhar.
 
-![Coleta e leituras do equipamento, mais a exportação com o protocolo iHerbSpec, resulta no artefato de saída](dev/mkdocs/docs/assets/diagrams/diagrama-equacao.svg)
+![Coleta e leituras do equipamento, mais a exportação no formato iHerbSpec, resultam no artefato de saída](dev/mkdocs/docs/assets/diagrams/diagrama-equacao.svg)
 
-O herbflow não depende de um protocolo específico — nesta fase de teste
-usamos o **iHerbSpec (v1.2.1)** como protocolo de referência. Esta é uma
-versão de **teste de fluxo**: o objetivo é validar com pessoas reais em campo
-se o caminho coleta → conversão funciona bem na prática, não entregar um
-produto final.
+Esta é uma versão de **teste de fluxo**: o objetivo é validar com pessoas
+reais, em herbário, se o caminho da coleta à exportação funciona bem na
+prática — não entregar um produto final. Hoje o foco é a coleta espectral
+(NIR), no Windows.
 
-## 📖 Guia de uso completo
+## 📖 Guia
 
-O passo a passo detalhado (requisitos, a coleta, a conversão, o artefato de
-saída) está no **[guia de uso online](https://darthgrogu.github.io/herbflow-nir-collection-kit/)**
-— é a versão sempre mais atual; o pacote de teste não inclui uma cópia offline.
+O **[guia online](https://darthgrogu.github.io/herbflow/)** traz a página de
+download e um guia rápido para a primeira coleta. É sempre a versão mais
+atual; o pacote não inclui cópia offline.
 
 ## ⬇️ Baixe o pacote de teste
 
 **Não é necessário clonar ou baixar o código deste repositório.**
 
-**[⬇️ Baixar herbflow-nir-collection-kit-v0.3.0.zip](../../releases/download/v0.3.0/herbflow-nir-collection-kit-v0.3.0.zip)**
+**[⬇️ Baixar herbflow-desktop-v0.3.0.zip](../../releases/download/v0.3.0/herbflow-desktop-v0.3.0.zip)**
 (ou veja todas as versões na aba [Releases](../../releases))
 
-O pacote traz só o aplicativo (`HerbFlow.exe`) — nenhuma
-planilha, nenhuma instalação de Python necessária. O guia de uso é só online
-(link acima) — o pacote traz apenas um atalho pra ele.
+O pacote traz só o aplicativo (`HerbFlow.exe`) e um atalho para o guia
+online — nenhuma instalação de Python ou de outra ferramenta é necessária.
 
 ## Algo deu errado no seu teste?
 
-Anote o que você tentava fazer, o que apareceu na tela, e — se possível — o
-arquivo de relatório que o gerador produz (`RELATORIO.html` ou
+Anote o que você tentava fazer, o que apareceu na tela e, se possível, o
+relatório que a exportação produz (`RELATORIO.html` ou
 `RELATORIO_REJEICAO.md`, dentro da pasta de saída). Mande para quem te
 enviou o pacote, ou abra uma [Issue](../../issues) neste repositório.
 
 ## Licença
 
-O código deste repositório (scripts de empacotamento e documentação) é
-distribuído sob a licença MIT — veja [`LICENSE`](LICENSE). O aplicativo
-(`HerbFlow.exe`) vem de um projeto separado, com seu próprio
-histórico e decisões de licenciamento.
+O código deste repositório (script de empacotamento e guia) é distribuído
+sob a licença MIT — veja [`LICENSE`](LICENSE). O aplicativo (`HerbFlow.exe`)
+vem de um projeto separado, com seu próprio histórico e decisões de
+licenciamento.

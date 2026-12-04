@@ -1,4 +1,4 @@
-﻿# Monta o zip de release do herbflow NIR Collection Kit a partir do build já
+﻿# Monta o zip de release do herbflow a partir do build já
 # pronto do app (pytkinter_iherbspec_parser/dist/*.exe). Este script NÃO builda
 # o app (isso é passo manual, feito no repo de origem — ver CLAUDE.md de lá)
 # e NÃO publica nada — só produz o zip local em release/. Não builda o guia
@@ -64,9 +64,9 @@ $SampleDataSets = @(
 # landing page do GitHub, direciona pro download -- estranho pedir pro
 # testador abrir um .md local depois de já ter baixado o pacote. Toda a
 # introdução/instrução que importa pra quem baixou já está no guia online.
-$OnlineGuideUrl = "https://darthgrogu.github.io/herbflow-nir-collection-kit/"
+$OnlineGuideUrl = "https://darthgrogu.github.io/herbflow/"
 
-$PackageName = "herbflow-nir-collection-kit-$Version"
+$PackageName = "herbflow-desktop-$Version"
 $ReleaseRoot = Join-Path $RepoRoot "release"
 $PackageDir  = Join-Path $ReleaseRoot $PackageName
 $ZipPath     = Join-Path $ReleaseRoot "$PackageName.zip"
@@ -120,7 +120,7 @@ $shortcutHtmlLines = @(
     '<head>'
     '<meta charset="utf-8" />'
     "<meta http-equiv=`"refresh`" content=`"0; url=$OnlineGuideUrl`" />"
-    '<title>Guia Completo (Online) - herbflow NIR Collection Kit</title>'
+    '<title>Guia Completo (Online) - herbflow</title>'
     '</head>'
     '<body>'
     "<p>Abrindo o guia completo online... Se nada acontecer (ou se voce estiver offline agora), acesse: <a href=`"$OnlineGuideUrl`">$OnlineGuideUrl</a></p>"

@@ -5,12 +5,12 @@ instalação de Python nem de qualquer outra ferramenta é necessária — além
 um atalho para este guia.
 
 1. Baixe o `.zip` pelo botão abaixo (ou veja todas as versões na
-   [aba Releases](https://github.com/darthgrogu/herbflow-nir-collection-kit/releases)).
+   [aba Releases](https://github.com/darthgrogu/herbflow/releases)).
 2. Extraia o `.zip` inteiro numa pasta local.
 3. Abra `HerbFlow.exe` — ele abre direto na **Coleta**. Vale testar com poucos
    espécimes antes da sua primeira coleta de verdade.
 
-[⬇ Baixar herbflow-nir-collection-kit-v0.3.0.zip](https://github.com/darthgrogu/herbflow-nir-collection-kit/releases/download/v0.3.0/herbflow-nir-collection-kit-v0.3.0.zip){ .md-button .md-button--primary }
+[⬇ Baixar herbflow-desktop-v0.3.0.zip](https://github.com/darthgrogu/herbflow/releases/download/v0.3.0/herbflow-desktop-v0.3.0.zip){ .md-button .md-button--primary }
 
 ## O Windows vai avisar que não conhece este programa
 

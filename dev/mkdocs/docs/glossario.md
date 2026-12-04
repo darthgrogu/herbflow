@@ -52,11 +52,6 @@ cobre o vocabulário do processo, não coluna por coluna.
   espectrais de espécimes de herbário, do qual o iHerbSpec é um dos
   protocolos possíveis (não o único).
 
-**herbflow NIR Collection Kit**
-: O nome deste **pacote de distribuição/teste** específico — o aplicativo
-  HerbFlow, testado com equipamentos NIR nesta fase. É um nome de pacote,
-  não do fluxo: o **herbflow** em si não é limitado à faixa espectral NIR.
-
 **iHerbSpec**
 : O protocolo de metadados usado por este teste (versão **v1.2.1**) —
   define os nomes de campo, os códigos de classificação e a gramática de

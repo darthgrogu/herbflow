@@ -1,5 +1,5 @@
-site_name: herbflow NIR Collection Kit
-site_description: Guia de uso do herbflow — planilha de coleta, organização das leituras e gerador de artefato.
+site_name: herbflow
+site_description: HerbFlow — download e guia rápido do aplicativo de coleta de metadados, fotos e leituras espectrais de espécimes de herbário.
 site_dir: site
 docs_dir: docs
 
@@ -13,10 +13,10 @@ docs_dir: docs
 # Usuário GitHub confirmado pelo mantenedor (2026-07-19): darthgrogu, usado
 # inicialmente pra testar/validar a publicação -- pode migrar pra uma conta/
 # organização diferente mais adiante, ver CLAUDE.md §5.
-repo_url: https://github.com/darthgrogu/herbflow-nir-collection-kit
-repo_name: herbflow-nir-collection-kit
+repo_url: https://github.com/darthgrogu/herbflow
+repo_name: herbflow
 edit_uri: edit/main/docs/ # branch padrão deste repo é "main", não "master" (default do mkdocs)
-site_url: https://darthgrogu.github.io/herbflow-nir-collection-kit/
+site_url: https://darthgrogu.github.io/herbflow/
 
 theme:
   name: material
@@ -128,6 +128,18 @@ markdown_extensions:
   - toc:
       permalink: true
 
+# Guia ENXUTO (2026-11-26, ver CLAUDE.md §19): por enquanto o site publicado é só
+# página de download + guia rápido. O guia detalhado (coleta/, exportar/,
+# glossário, entendendo-o-fluxo) continua nos arquivos -- só NÃO é publicado.
+# Para trazê-lo de volta nas próximas versões: remover estas linhas e
+# readicionar as entradas ao nav abaixo (ver o nav anterior no git).
+exclude_docs: |
+  coleta/
+  exportar/
+  glossario.md
+  entendendo-o-fluxo.md
+  assets/images/README.md
+
 nav:
   # Sem ícones aqui de propósito: ícone no rótulo do nav exigiria o plugin
   # "typeset" do mkdocs-material, que troca o rótulo pelo H1 real da página.
@@ -158,26 +170,7 @@ nav:
   # rótulo, mude também SECTION_LABELS em assets/javascripts/nav-zones.js.
   - Introdução: index.md
   - 🚀 Guia rápido: guia-rapido.md
-  - Entendendo o fluxo: entendendo-o-fluxo.md
-  - Coleta:
-      # Sem rótulo explícito no primeiro item de propósito (revisão de
-      # 2026-07-23, ver CLAUDE.md §8.18): item sem "Label:" faz o MkDocs usar
-      # o H1 da própria página como título -- evita que os botões
-      # Anterior/Próxima do rodapé mostrem "Visão geral" sem contexto.
-      - coleta/index.md
-      - Sessão e cadastro de espécimes: coleta/sessao-e-especimes.md
-      - Grid, validação e lote: coleta/grid-e-lote.md
-      - Pasta de trabalho e leituras: coleta/pasta-de-trabalho.md
-      - Fotos e marcadores: coleta/fotos-e-marcadores.md
-      - Imagens anotadas e leitura por máquina: coleta/imagens-anotadas.md
-      - Dicionário de campos: coleta/dicionario-de-campos.md
-      - Definições: coleta/definicoes.md
-  - Exportar:
-      - exportar/index.md
-      - O artefato de saída: exportar/artefato-de-saida.md
-      - Carregando em Python ou R: exportar/carregar-em-python-r.md
   - Perguntas frequentes: faq.md
-  - Glossário: glossario.md
   - Feedback: feedback.md
   - Notas de versão: changelog.md
   - Licenciamento: licenca.md

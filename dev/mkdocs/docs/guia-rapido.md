@@ -1,127 +1,100 @@
 # Guia rápido
 
-Esta página é uma checklist — marque cada passo conforme for realizando.
-Seu progresso fica salvo neste navegador, então você pode fechar e voltar
-depois de onde parou.
+Do download à sua primeira tabela de coleta, em poucos minutos. Marque cada
+passo conforme for realizando — seu progresso fica salvo neste navegador, então
+você pode fechar a página e voltar depois de onde parou.
 
-Este é o caminho **mínimo**, não uma referência completa — cada seção linka
-para a página de detalhe correspondente, pra quando você quiser aprofundar
-em algum campo ou opção específica.
+!!! tip "Não precisa de equipamento nem de leituras"
+    Tudo aqui roda na sua mesa, sem o equipamento espectral e sem nenhum arquivo
+    de leitura. O objetivo é só você baixar o HerbFlow, abri-lo e iniciar o seu
+    primeiro lote.
 
-!!! tip "Não precisa estar com o equipamento para começar"
-    Os passos **1 e 2** (baixar, configurar a sessão, cadastrar um espécime,
-    gerar a tabela e salvá-la) rodam sem equipamento nenhum e sem nenhuma
-    leitura — é a fase de **Coleta** inteira, testável em ~10 minutos, hoje, na
-    sua mesa. Só os passos **3 e 4** (as leituras e a exportação) precisam de
-    arquivos de leitura de verdade.
-
-## 1. Baixar e abrir
+## 1. Baixe e coloque numa pasta sua
 
 - [ ] Baixe o pacote na [página de download](baixe-o-pacote.md).
-- [ ] Extraia o `.zip` numa pasta local (ex.: `Documentos\HerbFlow\`) — **não**
-      abra o programa de dentro do `.zip`.
-- [ ] Abra `HerbFlow.exe`. A janela abre direto na **Coleta**.
+- [ ] Extraia o `.zip` numa **pasta do seu computador** (por exemplo,
+      `Documentos\HerbFlow\`). Não abra o programa de dentro do `.zip`.
+- [ ] Abra o `HerbFlow.exe`. A janela abre direto na **Coleta**.
 
 !!! warning "O Windows bloqueou a abertura?"
     É esperado: o programa ainda não tem assinatura digital. Em
     **Mais informações → Executar assim mesmo** você segue em frente — a
-    explicação completa (e o cuidado que vale ter) está em
+    explicação completa está em
     [Baixe o pacote](baixe-o-pacote.md#o-windows-vai-avisar-que-nao-conhece-este-programa).
 
 !!! info "📸 Captura de tela pendente — `guia-rapido/janela-principal.png`"
     Quando a imagem existir em `assets/images/guia-rapido/janela-principal.png`,
     troque este bloco por:
 
-    `![Janela principal do HerbFlow: a Coleta, com a barra de ações e o botão Exportar…](assets/images/guia-rapido/janela-principal.png)`
+    `![Janela principal do HerbFlow aberta na Coleta, ainda sem nenhuma tabela](assets/images/guia-rapido/janela-principal.png)`
 
-## 2. Coleta — registre um espécime de teste
+## 2. Inicie um novo lote
 
-- [ ] Clique na engrenagem (**Configurar**) e, na aba **Sessão / Instrumento**,
-      preencha o projeto, o identificador da sessão (o botão **Gerar agora** cria um
-      para você) e os dados do instrumento (nome, modelo, número de série). Não
-      se preocupe em deixar tudo perfeito agora — dá pra editar depois. Clique em
-      **Gravar**.
-- [ ] No painel **Espécimes do lote**, cadastre **um único espécime** de teste:
-      digite um identificador qualquer que você possa reconhecer depois e
-      clique em **Adicionar**.
-- [ ] *(Opcional, mas vale experimentar)*: anexe uma foto ao espécime (**Foto…**)
-      e marque, na imagem, o ponto onde você "mediu".
-- [ ] Clique em **Gerar lote…** e gere as leituras com esse único espécime,
-      mantendo o Session ID atual. (Se preferir montar a tabela antes de ter uma
-      sessão, dá para **gerar sem Session ID** e atribuir um depois.)
-- [ ] Olhe o grid: células em **vermelho** são o que ainda falta; clique na
-      contagem de erros na barra de status para ir ao próximo problema.
-- [ ] Salve a tabela com o botão **💾** numa **pasta sua** (ex.:
-      `Documentos\HerbFlow\teste1\`). Essa pasta passa a ser a **pasta de
-      trabalho**.
+Um **lote** é a tabela de leituras que você vai coletar: uma linha para cada
+leitura prevista, já com os campos preenchidos. Para iniciar o primeiro:
+
+- [ ] Clique na engrenagem **⚙** (Configurar) e, em **Sessão / Instrumento**,
+      preencha o projeto, o identificador da sessão (o botão **Gerar agora** cria
+      um para você) e os dados do instrumento. Clique em **Gravar**. Não precisa
+      ficar perfeito — dá para editar depois.
+- [ ] No painel **Espécimes do lote**, digite o identificador de um espécime
+      qualquer (um de teste serve) e clique em **Adicionar**.
+- [ ] Clique em **Gerar lote…**. A tabela aparece no grid: células em
+      **vermelho** são o que ainda falta preencher.
+- [ ] *(Opcional)* Clique num espécime da lista e use **Foto…** para anexar uma
+      imagem dele.
 
 !!! info "📸 Captura de tela pendente — `guia-rapido/coleta-grid.png`"
     Quando a imagem existir em `assets/images/guia-rapido/coleta-grid.png`,
     troque este bloco por:
 
-    `![Coleta com um espécime cadastrado, o grid com algumas células em vermelho e a faixa da pasta de trabalho](assets/images/guia-rapido/coleta-grid.png)`
+    `![Coleta com um espécime na lista e o lote gerado no grid](assets/images/guia-rapido/coleta-grid.png)`
 
-!!! success "Fim da parte que não depende de equipamento"
-    Se você chegou até aqui, **já testou a fase de Coleta inteira** — e já tem
-    um retorno útil para dar sobre ela, mesmo que pare neste ponto. O que vem a
-    seguir (as leituras e a exportação) precisa de arquivos de um equipamento
-    espectral.
+## 3. Salve a tabela — ela define a sua pasta de trabalho
 
-## 3. Coloque uma leitura de exemplo na pasta de trabalho
+- [ ] Clique em **💾** (Salvar) e grave a tabela numa **pasta nova, só sua**
+      (por exemplo, `Documentos\HerbFlow\minha_coleta\`).
 
-A exportação espera uma pasta `readings/` com pelo menos um arquivo do seu
-equipamento, cujo nome comece com o `filename_prefix` do espécime que você
-acabou de cadastrar.
+Essa pasta passa a ser a **pasta de trabalho** do lote: é nela que o HerbFlow
+procura as leituras e guarda as fotos.
 
-- [ ] Na faixa da pasta de trabalho (abaixo da barra do grid), clique em **criar
-      a pasta readings/** — ou crie a subpasta `readings/` ao lado da tabela.
-- [ ] Copie ali um ou dois arquivos de leitura reais do seu equipamento (mesmo
-      que de outro teste antigo) — o que importa pro teste é só que o **prefixo
-      do nome bata** com o `filename_prefix` do espécime.
-- [ ] Veja a faixa se atualizar sozinha: ela mostra "readings/ N/N leituras com
-      arquivo" e as colunas **Arquivos** e **Situação** do grid ficam verdes.
+## 4. Veja como a pasta fica
 
-Se o nome não bater, sem problema: o app mostra a leitura como "sem arquivo" ou
-"sobrando" — é só ajustar e a faixa atualiza.
+Ao longo da coleta, a sua pasta de trabalho fica com esta estrutura:
 
-!!! info "Não tem leituras à mão?"
-    Alguns arquivos `.csv` de uma coleta real serão oferecidos para download à
-    parte, justamente para permitir testar a exportação sem equipamento. Ainda
-    não estão disponíveis — quando estiverem, o link aparece aqui e na página de
-    [download](baixe-o-pacote.md). Até lá, a fase de Coleta (passos 1 e 2) já pode
-    ser testada e comentada por completo.
+```
+minha_coleta/                  ← pasta de trabalho (a que você escolheu)
+├── coleta.xlsx                ← a tabela: a planilha base do Módulo espectral
+├── readings/                  ← Módulo espectral: leituras do equipamento
+└── photos/                    ← Módulo de Imagens: fotos dos espécimes
+```
 
-## 4. Exportar — gere o artefato
+- **A tabela** (`.xlsx` ou `.csv`) é a planilha base: uma linha por leitura, com
+  todos os metadados. É a única que existe logo depois de salvar.
+- **`readings/`** é onde vão os arquivos que o **equipamento espectral** gera
+  durante a coleta. O HerbFlow mostra, logo abaixo do grid, uma faixa com o
+  botão **criar a pasta readings/**. Você coloca os arquivos ali do jeito que o
+  equipamento os salvou — sem renomear.
+- **`photos/`** é cuidada pelo próprio app: ela aparece quando você anexa fotos
+  aos espécimes e salva a tabela, e guarda as imagens junto dela.
 
-- [ ] Clique em **Exportar…**, à direita da barra de ações.
-- [ ] Espere a conferência automática: ela deve mostrar **✔ Pronto para
-      exportar**, com seu espécime e "arquivos do equipamento: 1 de 1". Se
-      aparecer uma pendência, clique no título dela para ver o que fazer.
-- [ ] Clique em **Exportar** e espere as etapas terminarem.
+Tabela, `readings/` e `photos/` formam uma unidade — se você mover ou copiar a
+pasta de trabalho inteira para outro computador, tudo vai junto.
 
-!!! info "📸 Captura de tela pendente — `guia-rapido/exportar-pronto.png`"
-    Quando a imagem existir em `assets/images/guia-rapido/exportar-pronto.png`,
+!!! info "📸 Captura de tela pendente — `guia-rapido/pasta-de-trabalho.png`"
+    Quando a imagem existir em `assets/images/guia-rapido/pasta-de-trabalho.png`,
     troque este bloco por:
 
-    `![Janela Exportar com a conferência automática mostrando "Pronto para exportar"](assets/images/guia-rapido/exportar-pronto.png)`
+    `![Pasta de trabalho aberta no Explorer, com a tabela e as pastas readings e photos](assets/images/guia-rapido/pasta-de-trabalho.png)`
 
-## 5. Veja o resultado
+🎉 **Pronto — você iniciou o seu primeiro lote.** A partir daqui é coletar:
+usar os espécimes e a tabela como guia, salvar as leituras do equipamento em
+`readings/` e, ao final, exportar o artefato com o botão **Exportar…**.
 
-- [ ] Na tela do resultado, clique em **Abrir pasta**.
-- [ ] Clique em **Abrir relatório** (ou abra o `RELATORIO.html` no navegador) —
-      confira o resumo e, se sua leitura tinha dado espectral de verdade, os
-      gráficos do Relatório Espectral.
+!!! note "Este é um guia básico, de propósito"
+    O HerbFlow ainda muda bastante de uma versão para a outra, então este guia
+    cobre só o começo. A exportação do artefato e a referência de cada campo
+    entram num guia mais completo nas próximas versões.
 
-🎉 **Pronto — esse é o fluxo completo.** Da próxima vez, é a mesma sequência
-com dados reais: sessão de verdade, quantos espécimes precisar, e as leituras
-que o seu equipamento gerou de fato.
-
-## Para aprofundar
-
-- [Entendendo o fluxo](entendendo-o-fluxo.md) — o que o app faz e por quê.
-- [Dicionário de campos](coleta/dicionario-de-campos.md) — o que cada campo do
-  protocolo significa.
-- [O artefato de saída](exportar/artefato-de-saida.md) — o que vem dentro da
-  pasta gerada.
-- Algo deu errado? Veja [Perguntas frequentes](faq.md) ou mande
-  [feedback](feedback.md).
+Algo deu errado, ou ficou confuso? Mande um [feedback](feedback.md) — é
+exatamente o que este teste procura.

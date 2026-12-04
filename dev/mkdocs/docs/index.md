@@ -15,7 +15,7 @@ espectrais de espécimes de herbário — e gerar um artefato padronizado,
 pronto para arquivar e compartilhar.
 
 [⬇ Baixar o HerbFlow](baixe-o-pacote.md){ .md-button .md-button--primary }
-[🚀 Guia rápido — 15 min](guia-rapido.md){ .md-button }
+[🚀 Guia rápido](guia-rapido.md){ .md-button }
 
 v0.3.0 · Windows · gratuito
 {: .hero-banner__meta }
@@ -102,9 +102,7 @@ O pacote roda direto no Windows, sem instalação.
 
 </div>
 
-## Quer entender melhor antes?
+## Testou? Conte como foi
 
-- [Entendendo o fluxo](entendendo-o-fluxo.md) — o que é o HerbFlow, como o
-  fluxo funciona de ponta a ponta e para onde o projeto está indo.
-- [Feedback](feedback.md) — encontrou um problema ou tem uma sugestão?
-  Qualquer retorno seu é valioso para aprimorar a ferramenta.
+[Feedback](feedback.md) — encontrou um problema ou tem uma sugestão? Qualquer
+retorno seu é valioso para aprimorar a ferramenta.
