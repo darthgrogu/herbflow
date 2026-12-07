@@ -14,9 +14,8 @@ Respostas rápidas para as dúvidas mais comuns de quem está começando.
   abrir, o app só pergunta ao GitHub se já existe uma versão mais nova e, se
   existir, avisa no rodapé — nenhum dado da sua coleta é enviado. Dá para
   desligar essa verificação em **⚙ Configurar → Definições Gerais →
-  Atualizações**. Este guia é online — ele fica em constante atualização,
-  então o pacote traz um atalho para a versão publicada em vez de uma cópia
-  que envelheceria dentro do zip.
+  Atualizações**. Este guia é online — ele fica em constante atualização, e
+  o **?** no rodapé do app abre a versão publicada.
 
 **Posso testar sem estar com o equipamento espectral?**
 : Sim — iniciar um lote (sessão, espécimes, geração e salvamento da tabela)

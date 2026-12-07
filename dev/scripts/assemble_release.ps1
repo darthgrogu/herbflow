@@ -2,8 +2,8 @@
 # pronto do app (pytkinter_iherbspec_parser/dist/*.exe). Este script NÃO builda
 # o app (isso é passo manual, feito no repo de origem — ver CLAUDE.md de lá)
 # e NÃO publica nada — só produz o zip local em release/. Não builda o guia
-# (removido do pacote, ver CLAUDE.md §8.19) -- só gera um atalho HTML
-# apontando pro guia online.
+# (removido do pacote, ver CLAUDE.md §8.19). O zip leva só o .exe: o "?" no
+# rodapé do app abre o guia online.
 #
 # Uso (a partir de qualquer diretório, o script resolve os caminhos sozinho):
 #   powershell -File dev/scripts/assemble_release.ps1 -Version "v0.3.0"
@@ -64,7 +64,6 @@ $SampleDataSets = @(
 # landing page do GitHub, direciona pro download -- estranho pedir pro
 # testador abrir um .md local depois de já ter baixado o pacote. Toda a
 # introdução/instrução que importa pra quem baixou já está no guia online.
-$OnlineGuideUrl = "https://darthgrogu.github.io/herbflow/"
 
 $PackageName = "herbflow-desktop-$Version"
 $ReleaseRoot = Join-Path $RepoRoot "release"
@@ -107,36 +106,8 @@ New-Item -ItemType Directory -Force -Path $PackageDir | Out-Null
 
 Copy-Item $exeCandidate (Join-Path $PackageDir $PackagedExeName)
 
-# Atalho na raiz do pacote apontando pro guia ONLINE (decisão de 2026-07-29,
-# ver CLAUDE.md §8.19) -- não builda/embute mais nenhum site MkDocs no zip.
-# Redireciona via meta-refresh quando há internet; se aberto offline, mostra
-# a URL como texto simples pra copiar depois.
-# Array-de-linhas em vez de here-string (@'...'@): este repo usa quebra de
-# linha LF (.gitattributes: eol=lf), e o parser de here-string do PowerShell
-# 5.1 é frágil com LF puro. Array + -join evita esse problema por completo.
-$shortcutHtmlLines = @(
-    '<!doctype html>'
-    '<html lang="pt-BR">'
-    '<head>'
-    '<meta charset="utf-8" />'
-    "<meta http-equiv=`"refresh`" content=`"0; url=$OnlineGuideUrl`" />"
-    '<title>Guia Completo (Online) - herbflow</title>'
-    '</head>'
-    '<body>'
-    "<p>Abrindo o guia completo online... Se nada acontecer (ou se voce estiver offline agora), acesse: <a href=`"$OnlineGuideUrl`">$OnlineGuideUrl</a></p>"
-    '</body>'
-    '</html>'
-)
-# [System.IO.File]::WriteAllText em vez de Set-Content -Encoding utf8: no
-# Windows PowerShell 5.1, "-Encoding utf8" sempre grava um BOM -- inofensivo
-# pra maioria dos navegadores, mas evitavel; UTF8Encoding($false) garante
-# nenhum BOM no .html gerado.
-# Nome "Guia Completo" (2026-08-04, renomeado de "Guia de Uso"): distingue do
-# guia rapido/PDF de primeiro uso cogitado para entrar no pacote futuramente
-# (ainda nao implementado) -- o guia online é a documentação detalhada, não o
-# onboarding rápido.
-$shortcutPath = Join-Path $PackageDir "Guia Completo (Online).html"
-[System.IO.File]::WriteAllText($shortcutPath, ($shortcutHtmlLines -join "`n"), (New-Object System.Text.UTF8Encoding $false))
+# 2026-12-07: o atalho "Guia Completo (Online).html" SAIU do pacote -- o "?"
+# no rodapé do app abre o guia online (app §154). O zip leva só o .exe.
 
 foreach ($ds in $SampleDataSets) {
     $destDir = Join-Path $PackageDir "dataset_exemplo/$($ds.DestName)"

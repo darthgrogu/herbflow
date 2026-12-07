@@ -27,8 +27,9 @@ atual; o pacote não inclui cópia offline.
 **[⬇️ Baixar herbflow-desktop-v0.3.0.zip](../../releases/download/v0.3.0/herbflow-desktop-v0.3.0.zip)**
 (ou veja todas as versões na aba [Releases](../../releases))
 
-O pacote traz só o aplicativo (`HerbFlow.exe`) e um atalho para o guia
-online — nenhuma instalação de Python ou de outra ferramenta é necessária.
+O pacote traz só o aplicativo (`HerbFlow.exe`) — nenhuma instalação de
+Python ou de outra ferramenta é necessária. O **?** no rodapé do app abre o
+guia online.
 
 ## Algo deu errado no seu teste?
 

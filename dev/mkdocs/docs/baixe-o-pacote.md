@@ -1,8 +1,9 @@
 # Baixe o pacote de teste
 
 O pacote de teste (`.zip`) contém só o aplicativo (`HerbFlow.exe`) — nenhuma
-instalação de Python nem de qualquer outra ferramenta é necessária — além de
-um atalho para este guia.
+instalação de Python nem de qualquer outra ferramenta é necessária. Para
+voltar a este guia de dentro do app, clique no **?** ao lado da versão, no
+rodapé.
 
 1. Baixe o `.zip` pelo botão abaixo (ou veja todas as versões na
    [aba Releases](https://github.com/darthgrogu/herbflow/releases)).
