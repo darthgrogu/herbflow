@@ -1,4 +1,4 @@
-<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo: planilha, coleta em campo, pasta de leituras, gerador de artefato, duas pastas de saida">
+<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo: Coleta, leituras no equipamento, pasta de leituras, Exportar, duas pastas de saida">
   <defs>
     <marker id="arrow-fluxo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#6b9bc3"/>
@@ -9,28 +9,54 @@
     .label { font-family: -apple-system, Segoe UI, Arial, sans-serif; font-size: 15px; fill: #222; text-anchor: middle; }
     .label-sm { font-family: -apple-system, Segoe UI, Arial, sans-serif; font-size: 12px; fill: #222; text-anchor: middle; }
     .arrow { stroke: #6b9bc3; stroke-width: 2; fill: none; marker-end: url(#arrow-fluxo); }
+    /* Pulso animado (2026-09-21, v1 -- ver CLAUDE.md §12): percorre o
+       trecho horizontal principal (Coleta -> Exportar), sugerindo
+       "seu dado atravessando o fluxo". Definido DENTRO do próprio SVG (não
+       no CSS da página) porque a imagem é referenciada por tag img no
+       Markdown -- uma folha de estilo/@keyframes externa nunca alcançaria
+       elementos de um SVG carregado assim; só um bloco style interno ao
+       próprio arquivo anima. IMPORTANTE: SVG é XML estrito -- nunca escrever
+       colchetes angulares de tag literal (ex.: img, style) dentro de um
+       comentário aqui dentro; o parser XML os lê como tag de abertura de
+       verdade e quebra o documento inteiro (aconteceu nesta mesma revisão --
+       ver o fix logo depois). `translate()`, não `translateX()` (suporte
+       mais amplo em elementos SVG). Respeita prefers-reduced-motion: sem a
+       media query, o navegador simplesmente não aplica a animação. */
+    .pulse { fill: #52b788; filter: drop-shadow(0 0 3px rgba(82,183,136,.85)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: flow-pulse 3.2s ease-in-out infinite; }
+    }
+    @keyframes flow-pulse {
+      0%   { transform: translate(0, 0);      opacity: 0; }
+      6%   { opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translate(600px, 0);  opacity: 0; }
+    }
   </style>
 
   <rect class="box" x="10" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="85" y="120">Planilha</text>
-  <text class="label" x="85" y="140">(Excel)</text>
+  <text class="label" x="85" y="115">Coleta</text>
+  <text class="label-sm" x="85" y="135">cadastro +</text>
+  <text class="label-sm" x="85" y="150">sessão</text>
 
   <rect class="box" x="210" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="285" y="120">Coleta</text>
-  <text class="label" x="285" y="140">em campo</text>
+  <text class="label" x="285" y="115">Leituras no</text>
+  <text class="label" x="285" y="135">equipamento</text>
 
   <rect class="box" x="410" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="485" y="120">Pasta</text>
-  <text class="label" x="485" y="140">readings/</text>
+  <text class="label" x="485" y="115">Pasta de</text>
+  <text class="label" x="485" y="135">trabalho</text>
+  <text class="label-sm" x="485" y="152">(readings/)</text>
 
   <rect class="box" x="610" y="90" width="150" height="70" rx="10"/>
-  <text class="label" x="685" y="115">Gerador de</text>
-  <text class="label" x="685" y="135">artefato</text>
-  <text class="label-sm" x="685" y="152">(.exe)</text>
+  <text class="label" x="685" y="122">Exportar…</text>
+  <text class="label-sm" x="685" y="142">(botão da Coleta)</text>
 
   <path class="arrow" d="M160,125 L205,125"/>
   <path class="arrow" d="M360,125 L405,125"/>
   <path class="arrow" d="M560,125 L605,125"/>
+
+  <circle class="pulse" cx="85" cy="125" r="7"/>
 
   <path class="arrow" d="M685,160 L685,190 L580,190 L580,208"/>
   <path class="arrow" d="M685,160 L685,190 L790,190 L790,208"/>

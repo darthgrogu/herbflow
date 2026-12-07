@@ -1,91 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/</loc>
-         <lastmod>2026-08-19</lastmod>
+         <loc>https://darthgrogu.github.io/herbflow/</loc>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/baixe-o-pacote/</loc>
-         <lastmod>2026-08-19</lastmod>
+         <loc>https://darthgrogu.github.io/herbflow/baixe-o-pacote/</loc>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/changelog/</loc>
-         <lastmod>2026-08-19</lastmod>
+         <loc>https://darthgrogu.github.io/herbflow/faq/</loc>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/entendendo-o-fluxo/</loc>
-         <lastmod>2026-08-19</lastmod>
+         <loc>https://darthgrogu.github.io/herbflow/feedback/</loc>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/faq/</loc>
-         <lastmod>2026-08-19</lastmod>
+         <loc>https://darthgrogu.github.io/herbflow/guia-rapido/</loc>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/feedback/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/glossario/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/licenca/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/assets/images/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/coleta/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/coleta/correspondencia-arquivos/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/coleta/exemplo-inpa/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/parser/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/parser/passo-a-passo/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/planilha/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/planilha/dicionario-de-campos/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/planilha/pasta-de-leituras/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/planilha/requisitos-desbloqueio/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/planilha/usando-o-menu/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/saida/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/saida/relatorio-rejeicao/</loc>
-         <lastmod>2026-08-19</lastmod>
-    </url>
-    <url>
-         <loc>https://darthgrogu.github.io/herbflow-nir-collection-kit/saida/relatorio-sucesso/</loc>
-         <lastmod>2026-08-19</lastmod>
+         <loc>https://darthgrogu.github.io/herbflow/licenca/</loc>
+         <lastmod>2026-12-07</lastmod>
     </url>
 </urlset>

@@ -4,8 +4,15 @@ Carrega um artefato LIMPO do herbflow (artefato_iherbspec_cleaned/) numa
 leitura, com todos os metadados da planilha replicados em cada linha.
 
 Não é específico de um dataset -- funciona com qualquer artefato limpo
-gerado pelo gerador de artefato, desde que a pasta apontada seja a do
-artefato limpo (a que tem `metadata.xlsx` + `sessions/` diretamente dentro).
+gerado pela exportação do HerbFlow, desde que a pasta apontada seja a do
+artefato limpo (a que tem `metadata.xlsx` diretamente dentro).
+
+Funciona com os dois jeitos de organizar as leituras da janela Exportar:
+  - por sessão: readings/<sessionId>/<arquivo>;
+  - por taxonomia: a coluna `folderpath` do metadata.xlsx diz a pasta de cada
+    leitura (readings/<familia>/<genero>/<especie>/...).
+Artefatos gerados por versões anteriores do HerbFlow (pasta `sessions/` ou
+`taxonomy/`) também são lidos.
 
 Uso como biblioteca:
     from carregar_artefato import carregar_artefato_limpo
@@ -34,7 +41,7 @@ import pandas as pd
 
 
 def carregar_artefato_limpo(pasta_artefato: str | Path) -> pd.DataFrame:
-    """Lê metadata.xlsx + todas as leituras em sessions/ e devolve uma
+    """Lê metadata.xlsx + todas as leituras do artefato e devolve uma
     tabela única em formato longo (metadados + espectro por linha)."""
     pasta_artefato = Path(pasta_artefato)
     metadata_path = pasta_artefato / "metadata.xlsx"
@@ -52,12 +59,23 @@ def carregar_artefato_limpo(pasta_artefato: str | Path) -> pd.DataFrame:
     for _, linha in metadata.iterrows():
         nome_arquivo = linha.get("filename")
         sessao = linha.get("sessionid")
-        if pd.isna(nome_arquivo) or pd.isna(sessao):
+        pasta_leitura = linha.get("folderpath")
+        if pd.isna(nome_arquivo):
             # Linha sem leitura casada nesta camada (ex.: sem artefato limpo
             # pra essa leitura específica) -- não é erro, só não tem espectro.
             continue
 
-        caminho_csv = pasta_artefato / "sessions" / str(sessao) / str(nome_arquivo)
+        if pasta_leitura is not None and not pd.isna(pasta_leitura) and str(pasta_leitura).strip():
+            # Organização por taxonomia: a coluna folderpath diz onde está.
+            caminho_csv = pasta_artefato / Path(str(pasta_leitura)) / str(nome_arquivo)
+        elif not pd.isna(sessao):
+            # Organização por sessão: readings/<sessionId>/ (até a v0.3.0 de
+            # teste a pasta se chamava sessions/ -- aceita as duas).
+            caminho_csv = pasta_artefato / "readings" / str(sessao) / str(nome_arquivo)
+            if not caminho_csv.exists():
+                caminho_csv = pasta_artefato / "sessions" / str(sessao) / str(nome_arquivo)
+        else:
+            continue
         if not caminho_csv.exists():
             ausentes.append(str(caminho_csv))
             continue
