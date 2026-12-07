@@ -512,6 +512,17 @@ body:has(.hero-banner) .md-header__topic {
   color: var(--md-default-fg-color--light);
 }
 
+/* Screenshot real do tile: mesma moldura 16:10 do placeholder; recorta pelo
+   topo (cabeçalhos/títulos das telas ficam visíveis). */
+.md-typeset .feature-tile__shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
 /* Faixa de download repetida no fim da vitrine -- reforça o CTA pra quem já
    rolou a página sem clicar no botão do topo. */
 .cta-band {

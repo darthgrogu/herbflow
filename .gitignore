@@ -14,3 +14,6 @@ Thumbs.db
 # decisões saiu do CLAUDE.md em 2026-11-26 e segue a mesma regra.
 CLAUDE.md
 dev/historico-decisoes.md
+
+# Configuração local do Claude Code (permissões, servidor de preview do guia).
+.claude/

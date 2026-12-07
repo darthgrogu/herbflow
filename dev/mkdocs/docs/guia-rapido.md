@@ -44,11 +44,7 @@ leitura prevista, já com os campos preenchidos. Para iniciar o primeiro:
 - [ ] *(Opcional)* Clique num espécime da lista e use **Foto…** para anexar uma
       imagem dele.
 
-!!! info "📸 Captura de tela pendente — `guia-rapido/coleta-grid.png`"
-    Quando a imagem existir em `assets/images/guia-rapido/coleta-grid.png`,
-    troque este bloco por:
-
-    `![Coleta com um espécime na lista e o lote gerado no grid](assets/images/guia-rapido/coleta-grid.png)`
+![Coleta com dois espécimes na lista, o painel do espécime selecionado com a foto e o lote gerado no grid](assets/images/screenshots/lote_panel_fullscreen.png){ loading=lazy }
 
 ## 3. Salve a tabela — ela define a sua pasta de trabalho
 

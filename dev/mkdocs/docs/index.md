@@ -36,40 +36,28 @@ v0.3.0 · Windows · gratuito
 
 <div class="feature-showcase">
   <div class="feature-tile">
-    <div class="shot-placeholder">
-      <span class="shot-placeholder__icon">🗂️</span>
-      <span class="shot-placeholder__label">Captura de tela em breve</span>
-    </div>
+    <img class="feature-tile__shot" src="assets/images/screenshots/cadastro_especime.png" alt="Painel de edição do espécime selecionado: campos de taxonomia ao lado da foto da exsicata" loading="lazy">
     <div class="feature-tile__body">
       <strong>Cadastrar espécimes</strong>
       <p>Sessão, taxonomia e tecido — direto nos campos do protocolo, com o grid avisando o que falta.</p>
     </div>
   </div>
   <div class="feature-tile">
-    <div class="shot-placeholder">
-      <span class="shot-placeholder__icon">📷</span>
-      <span class="shot-placeholder__label">Captura de tela em breve</span>
-    </div>
+    <img class="feature-tile__shot" src="assets/images/screenshots/imagereadingspoints.png" alt="Foto de folhas de uma exsicata com os pontos de leitura AB e AD marcados" loading="lazy">
     <div class="feature-tile__body">
       <strong>Foto + ponto de leitura</strong>
       <p>Marque, na própria imagem do espécime, exatamente onde cada leitura foi feita.</p>
     </div>
   </div>
   <div class="feature-tile">
-    <div class="shot-placeholder">
-      <span class="shot-placeholder__icon">🔄</span>
-      <span class="shot-placeholder__label">Captura de tela em breve</span>
-    </div>
+    <img class="feature-tile__shot" src="assets/images/screenshots/validacao_arquivos_erros_temporeal.png" alt="Grid da Coleta conferindo as leituras: coluna de arquivos OK e células vazias destacadas em vermelho" loading="lazy">
     <div class="feature-tile__body">
       <strong>Tudo em um só app</strong>
       <p>Do cadastro à exportação na mesma janela — o app confere as leituras do equipamento enquanto você coleta.</p>
     </div>
   </div>
   <div class="feature-tile">
-    <div class="shot-placeholder">
-      <span class="shot-placeholder__icon">📦</span>
-      <span class="shot-placeholder__label">Captura de tela em breve</span>
-    </div>
+    <img class="feature-tile__shot" src="assets/images/screenshots/janela_exportacao.png" alt="Janela Exportar com a conferência automática mostrando Pronto para exportar" loading="lazy">
     <div class="feature-tile__body">
       <strong>Artefato compartilhável</strong>
       <p>Um pacote de dados organizado, pronto para arquivar ou repassar a outro pesquisador.</p>
@@ -77,20 +65,6 @@ v0.3.0 · Windows · gratuito
   </div>
 </div>
 
-<!--
-  Screenshots pendentes (convenção normal, ver assets/images/README.md) --
-  quando cada um existir, troque o .shot-placeholder correspondente acima
-  pela tag <img> abaixo (caminho + alt text já prontos):
-
-  coleta/cadastro-especime.png
-    -> <img src="assets/images/coleta/cadastro-especime.png" alt="Cadastro de um espécime na Coleta">
-  coleta/foto-marcacao.png
-    -> <img src="assets/images/coleta/foto-marcacao.png" alt="Foto de um espécime com o ponto de leitura marcado">
-  exportar/janela-exportar.png
-    -> <img src="assets/images/exportar/janela-exportar.png" alt="Janela Exportar com a conferência automática mostrando Pronto para exportar">
-  exportar/artefato-pasta.png
-    -> <img src="assets/images/exportar/artefato-pasta.png" alt="Pastas do artefato de saída gerado pelo HerbFlow">
--->
 
 <div class="cta-band" markdown>
 

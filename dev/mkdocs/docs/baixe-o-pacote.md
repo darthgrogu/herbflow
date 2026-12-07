@@ -37,8 +37,16 @@ mesmo motivo, e pode até mover o arquivo para a quarentena.
 ## Atualizações
 
 Este guia online é atualizado continuamente; o **aplicativo** segue sua
-própria cadência de versões, mais espaçada. Para saber se há uma versão mais
-nova, confira a aba Releases, ou veja as [Notas de versão](changelog.md).
+própria cadência de versões, mais espaçada. A versão que você está usando
+aparece no canto direito do rodapé do HerbFlow (por exemplo, `v0.3.0`) —
+informe-a sempre que relatar um problema.
+
+Quando sai uma versão nova, o próprio app avisa ao abrir (se houver
+internet): o rodapé mostra, em destaque, **⚠ nova versão disponível**, e o
+clique traz você para esta página. Para atualizar, baixe o `.zip` novo,
+extraia numa pasta e use o `HerbFlow.exe` dele no lugar do antigo. As suas
+tabelas e pastas de trabalho não são afetadas. O que mudou em cada versão
+está nas [Notas de versão](changelog.md).
 
 !!! tip "Testando e quer dar retorno?"
     Erro, comportamento estranho, sugestão — qualquer coisa. Veja

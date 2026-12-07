@@ -44,17 +44,26 @@ etapa final, antes uma aba à parte, virou uma **ação** — o botão
 - **Validação no grid** — células em vermelho (erro) e âmbar (aviso), número da
   linha colorido e um clique na barra de status que leva ao próximo problema, em
   vez de descobrir tudo só na exportação.
+- **Campos numéricos só aceitam número** —
+  `percentBackgroundInMeasurement`, temperaturas, umidades e as medidas do
+  instrumento recusam na hora `30%`, `18 °C` ou texto (no grid e em
+  ⚙ Configurar), com uma janela de aviso dizendo o que foi recusado. O
+  exemplo do cabeçalho mostra o valor esperado, sem unidade.
 - **Foto do espécime + marcação do ponto de leitura**, com frente e verso, um
   alfinete desenhado pelo app, cinco modos de exibição e **cópias anotadas** na
-  exportação, com um alvo legível por máquina.
+  exportação (experimental), com um alvo legível por máquina.
 - **Tabela editável tipo planilha**, painel de flags e **modo rascunho** (gerar
   o lote sem Session ID).
 - **Segurança do trabalho** — gravação segura da tabela, **cópia de recuperação**
-  das alterações não salvas, **Salvar como…** (com cópia das leituras), aviso
-  quando a tabela está numa pasta temporária ou dentro de um `.zip`, e um
+  das alterações não salvas, aviso quando a tabela está numa pasta temporária
+  ou dentro de um `.zip` (com a opção de salvar em outra pasta), e um
   **registro do aplicativo** (`herbflow.log`) para enviar junto de um relato.
 - **Campos novos** — `family` e `genus` (para a organização por taxonomia) e os
   campos da foto.
+- **Versão à vista e aviso de versão nova** — o rodapé mostra a versão que você
+  está usando e, quando sai uma mais nova, avisa em destaque ao abrir o app
+  (com internet; dá para desligar em Definições Gerais). Vale a partir das
+  próximas versões: esta é a primeira que sabe avisar.
 - **Interface em português, inglês e espanhol**, inclusive a janela Exportar.
 - **Leituras do ISC MetaScan 2.x** reconhecidas (o `_r` mudou de posição no
   nome do arquivo).
@@ -68,6 +77,9 @@ etapa final, antes uma aba à parte, virou uma **ação** — o botão
 - **Nome novo do pacote e do endereço**: o `.zip` passa a se chamar
   `herbflow-desktop-v0.3.0.zip` (antes `herbflow-nir-collection-kit-…`), e o
   repositório e este guia passam a morar em `darthgrogu/herbflow`.
+- **Ícone novo**: o monograma "hf" verde substitui o desenho espectral.
+- **O botão 🗑 "Limpar tabela" saiu** da barra do grid: apagava todas as
+  linhas num clique. Para excluir linhas, selecione-as e use **Excluir linhas**.
 - **A aba Conversão não existe mais.** Exportar é uma ação da Coleta, e **o
   console de texto saiu** — o que importa aparece na janela, o resto vai para o
   registro em disco.
@@ -90,6 +102,10 @@ etapa final, antes uma aba à parte, virou uma **ação** — o botão
   distribuída nem atualizada. Se você tem dados numa planilha do formato antigo,
   a janela Exportar ainda consegue lê-la (opção **Planilha de fora (formato
   antigo)**), mas toda coleta nova deve ser feita na Coleta.
+- **Tabela antiga com `30%` ou `18 °C` em campo numérico não exporta
+  mais.** Antes era só um aviso; agora a célula fica vermelha e a exportação
+  para até ela ser corrigida. Deixe só o número (`30`, `18`) — a unidade já é
+  a do campo.
 
 ### Limitações conhecidas
 
@@ -97,6 +113,9 @@ etapa final, antes uma aba à parte, virou uma **ação** — o botão
   equipamento nenhum; para testar a exportação são necessários arquivos de
   leitura reais. Alguns `.csv` de uma coleta real serão oferecidos para download
   à parte — ainda não disponíveis.
+- **Cópias anotadas são experimentais.** Leituras muito próximas (por exemplo,
+  frente e verso no mesmo ponto) ficam com os alvos sobrepostos, e aí o alvo
+  deixa de ser legível. O formato dessas cópias vai mudar numa próxima versão.
 - **O aplicativo não lê os alvos das imagens anotadas** — ele os desenha e
   exporta; a leitura é um exemplo à parte. Também não há ainda anotação de outros
   elementos na imagem nem várias fotos por espécime. A seção **Imagens** é só uma
@@ -115,6 +134,9 @@ etapa final, antes uma aba à parte, virou uma **ação** — o botão
   protocolos é objetivo do projeto, mas não existe nesta versão.
 - **A lista para o equipamento ainda não foi validada** com o software do
   equipamento.
+- **Sem "Salvar como".** A tabela fica no arquivo e no formato (CSV ou Excel)
+  escolhidos no primeiro salvamento. Gerar uma cópia em outro formato, para
+  enviar a alguém, vai virar uma opção da exportação numa próxima versão.
 
 ---
 

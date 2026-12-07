@@ -15,7 +15,10 @@ docs_dir: docs
 # organização diferente mais adiante, ver CLAUDE.md §5.
 repo_url: https://github.com/darthgrogu/herbflow
 repo_name: herbflow
-edit_uri: edit/main/docs/ # branch padrão deste repo é "main", não "master" (default do mkdocs)
+# Sem botão "editar esta página" (2026-12-04): só o mantenedor edita o guia,
+# e o botão levava o leitor ao GitHub. `edit_uri: ""` desliga o link mesmo que
+# a feature `content.action.edit` volte por engano.
+edit_uri: ""
 site_url: https://darthgrogu.github.io/herbflow/
 
 theme:
@@ -62,10 +65,6 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.action.edit # botão "editar esta página" -- só faz sentido com repo_url/edit_uri
-                           # já definidos acima; visível nas duas variantes, mas só é útil na
-                           # online (na release, offline, clicar levaria a um link externo --
-                           # inofensivo, só menos útil ali)
     # NÃO usar navigation.instant nem navigation.instant.prefetch: essas
     # features carregam páginas via fetch() em vez de navegação normal --
     # quebrariam a variante de release (aberta via file://, sem servidor).
