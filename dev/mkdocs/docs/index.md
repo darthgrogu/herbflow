@@ -10,9 +10,8 @@ hide:
 
 # HerbFlow
 
-Um aplicativo desktop único para coletar metadados, fotos e leituras
-espectrais de espécimes de herbário — e gerar um artefato padronizado,
-pronto para arquivar e compartilhar.
+Colete metadados, fotos e leituras espectrais de espécimes de herbário num só
+app e gere um artefato padronizado, pronto para compartilhar.
 
 [⬇ Baixar o HerbFlow](baixe-o-pacote.md){ .md-button .md-button--primary }
 [🚀 Guia rápido](guia-rapido.md){ .md-button }
