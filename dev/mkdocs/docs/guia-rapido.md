@@ -22,7 +22,10 @@ você pode fechar a página e voltar depois de onde parou.
     explicação completa está em
     [Baixe o pacote](baixe-o-pacote.md#o-windows-vai-avisar-que-nao-conhece-este-programa).
 
-![Janela principal do HerbFlow aberta na Coleta, ainda sem nenhuma tabela](assets/images/screenshots/guia-passo1.3-janela-principal-vazia.png){ loading=lazy }
+<figure markdown="span">
+  ![Janela principal do HerbFlow aberta na Coleta, ainda sem nenhuma tabela](assets/images/screenshots/guia-passo1.3-janela-principal-vazia.png){ loading=lazy }
+  <figcaption>O HerbFlow abre direto na Coleta: espécimes do lote à esquerda, o grid da tabela à direita.</figcaption>
+</figure>
 
 ## 2. Inicie um novo lote
 
@@ -37,12 +40,20 @@ leitura prevista, já com os campos preenchidos. Para iniciar o primeiro:
       qualquer (um de teste serve) e clique em **Adicionar**.
 - [ ] *(Opcional)* Clique num espécime da lista e use **Foto…** para anexar uma
       imagem dele.
-- [ ] Clique em **Gerar lote…** e confirme em **Gerar**. A tabela aparece no
-      grid: células em **vermelho** são o que ainda falta preencher.
+- [ ] Clique em **Gerar lote…** e confirme em **Gerar**.
 
-![Dois espécimes na lista, com foto, e a janela Gerar lote aberta: o botão Gerar lote… e o botão Gerar em destaque](assets/images/screenshots/guia-pass2-gerar-lote.png){ loading=lazy }
+      <figure markdown="span">
+        ![Dois espécimes na lista, com foto, e a janela Gerar lote aberta, com setas para os botões Gerar lote… e Gerar](assets/images/screenshots/guia-pass2-gerar-lote.png){ loading=lazy }
+        <figcaption>Com os espécimes na lista, <strong>Gerar lote…</strong> abre a confirmação: a prévia diz quantas linhas serão criadas.</figcaption>
+      </figure>
 
-![Lote gerado: o grid com uma linha por leitura prevista e o aviso de lote gerado com sucesso](assets/images/screenshots/guia-passo2-lote-gerado.png){ loading=lazy }
+- [ ] Confira o lote no grid: uma linha para cada leitura prevista. Células em
+      **vermelho** são o que ainda falta preencher.
+
+      <figure markdown="span">
+        ![Grid com uma linha por leitura prevista e o aviso de lote gerado com sucesso](assets/images/screenshots/guia-passo2-lote-gerado.png){ loading=lazy }
+        <figcaption>O lote gerado: referências da sessão no topo e, para cada espécime, as leituras previstas.</figcaption>
+      </figure>
 
 ## 3. Salve a tabela — ela define a sua pasta de trabalho
 
@@ -75,16 +86,14 @@ minha_coleta/                  ← pasta de trabalho (a que você escolheu)
 Tabela, `readings/` e `photos/` formam uma unidade — se você mover ou copiar a
 pasta de trabalho inteira para outro computador, tudo vai junto.
 
-![Pasta de trabalho aberta no Explorer, com a tabela e as pastas readings e photos](assets/images/screenshots/pasta-de-trabalho.png){ loading=lazy }
+<figure markdown="span">
+  ![Pasta de trabalho aberta no Explorer, com a tabela e as pastas readings e photos](assets/images/screenshots/pasta-de-trabalho.png){ loading=lazy }
+  <figcaption>A pasta de trabalho no Explorer: a tabela, <code>readings/</code> e <code>photos/</code>.</figcaption>
+</figure>
 
 🎉 **Pronto — você iniciou o seu primeiro lote.** A partir daqui é coletar:
 usar os espécimes e a tabela como guia, salvar as leituras do equipamento em
 `readings/` e, ao final, exportar o artefato com o botão **Exportar…**.
-
-!!! note "Este é um guia básico, de propósito"
-    O HerbFlow ainda muda bastante de uma versão para a outra, então este guia
-    cobre só o começo. A exportação do artefato e a referência de cada campo
-    entram num guia mais completo nas próximas versões.
 
 Algo deu errado, ou ficou confuso? Mande um [feedback](feedback.md) — é
 exatamente o que este teste procura.

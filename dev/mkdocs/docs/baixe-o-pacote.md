@@ -45,8 +45,7 @@ Quando sai uma versão nova, o próprio app avisa ao abrir (se houver
 internet): o rodapé mostra, em destaque, **⚠ nova versão disponível**, e o
 clique traz você para esta página. Para atualizar, baixe o `.zip` novo,
 extraia numa pasta e use o `HerbFlow.exe` dele no lugar do antigo. As suas
-tabelas e pastas de trabalho não são afetadas. O que mudou em cada versão
-está nas [Notas de versão](changelog.md).
+tabelas e pastas de trabalho não são afetadas.
 
 !!! tip "Testando e quer dar retorno?"
     Erro, comportamento estranho, sugestão — qualquer coisa. Veja

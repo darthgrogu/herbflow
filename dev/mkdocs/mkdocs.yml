@@ -132,12 +132,15 @@ markdown_extensions:
 # glossário, entendendo-o-fluxo) continua nos arquivos -- só NÃO é publicado.
 # Para trazê-lo de volta nas próximas versões: remover estas linhas e
 # readicionar as entradas ao nav abaixo (ver o nav anterior no git).
+# changelog.md (Notas de versão) saiu do site em 2026-12-07: detalhado demais
+# para o primeiro momento -- volta tirando a linha e readicionando ao nav.
 exclude_docs: |
   coleta/
   exportar/
   glossario.md
   entendendo-o-fluxo.md
   assets/images/README.md
+  changelog.md
 
 nav:
   # Sem ícones aqui de propósito: ícone no rótulo do nav exigiria o plugin
@@ -171,5 +174,4 @@ nav:
   - 🚀 Guia rápido: guia-rapido.md
   - Perguntas frequentes: faq.md
   - Feedback: feedback.md
-  - Notas de versão: changelog.md
   - Licenciamento: licenca.md
